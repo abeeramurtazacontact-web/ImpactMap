@@ -47,17 +47,15 @@ interface RawRecordRow {
 }
 
 const CARD_TRUST_BORDERS: Record<TrustLevel, string> = {
-  green:
-    'border-emerald-300/80 shadow-[0_8px_24px_-12px_rgba(5,150,105,0.22)] dark:border-emerald-800/80',
-  amber:
-    'border-amber-300/80 shadow-[0_8px_24px_-12px_rgba(217,119,6,0.24)] dark:border-amber-800/80',
-  red: 'border-red-300/80 shadow-[0_8px_24px_-12px_rgba(220,38,38,0.22)] dark:border-red-800/80',
+  green: 'border-mint/40 shadow-[0_8px_24px_-12px_rgba(100,245,194,0.25)]',
+  amber: 'border-amber/50 shadow-[0_8px_24px_-12px_rgba(245,184,61,0.22)]',
+  red: 'border-coral/50 shadow-[0_8px_24px_-12px_rgba(255,122,107,0.22)]',
 }
 
 function TrendChip({ pct }: { pct: number | null }) {
   if (pct === null) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+      <span className="chip chip-neutral">
         <ArrowRight className="h-3 w-3" />
         No prior period
       </span>
@@ -65,21 +63,21 @@ function TrendChip({ pct }: { pct: number | null }) {
   }
   if (pct > 0) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-300">
+      <span className="chip chip-mint">
         <ArrowUpRight className="h-3 w-3" />+{pct}% vs last month
       </span>
     )
   }
   if (pct < 0) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900 dark:bg-amber-950/70 dark:text-amber-300">
+      <span className="chip chip-amber">
         <ArrowDownRight className="h-3 w-3" />
         {pct}% vs last month
       </span>
     )
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+    <span className="chip chip-neutral">
       <ArrowRight className="h-3 w-3" />
       0% vs last month
     </span>
@@ -98,11 +96,11 @@ function CustomTrendTooltip({
 
   if (point.isGap) {
     return (
-      <div className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs shadow-md dark:border-slate-700 dark:bg-slate-900">
-        <p className="font-semibold text-[#0f172a] dark:text-white">
+      <div className="rounded-xl border border-line bg-card px-3.5 py-2.5 text-xs shadow-lg">
+        <p className="font-semibold text-heading">
           {point.label}
         </p>
-        <p className="mt-0.5 font-medium text-slate-600 dark:text-slate-300">
+        <p className="mt-0.5 font-medium text-muted">
           No data uploaded for this month
         </p>
       </div>
@@ -110,14 +108,14 @@ function CustomTrendTooltip({
   }
 
   return (
-    <div className="rounded-xl border border-[#e4ddd0] bg-white px-3.5 py-2.5 text-xs shadow-md dark:border-slate-700 dark:bg-slate-900">
-      <p className="font-semibold text-[#0f172a] dark:text-white">
+    <div className="rounded-xl border border-line bg-card px-3.5 py-2.5 text-xs shadow-lg">
+      <p className="font-semibold text-heading">
         {point.label}
       </p>
-      <p className="font-mono-num mt-0.5 font-bold text-[#e0533c]">
+      <p className="font-mono-num mt-0.5 font-bold text-mint">
         {point.total_beneficiaries?.toLocaleString()} beneficiaries
       </p>
-      <p className="text-slate-500 dark:text-slate-400">
+      <p className="text-muted">
         {point.record_count} records
       </p>
     </div>
@@ -332,7 +330,7 @@ export function DashboardPage() {
       <section aria-labelledby="dashboard-heading" className="space-y-6">
         <h1
           id="dashboard-heading"
-          className="font-display text-2xl font-bold tracking-tight text-[#0f172a] dark:text-white"
+          className="font-display text-2xl font-bold tracking-tight text-heading"
         >
           Dashboard
         </h1>
@@ -346,7 +344,7 @@ export function DashboardPage() {
       <section aria-labelledby="dashboard-heading" className="space-y-6">
         <h1
           id="dashboard-heading"
-          className="font-display text-2xl font-bold tracking-tight text-[#0f172a] dark:text-white"
+          className="font-display text-2xl font-bold tracking-tight text-heading"
         >
           Dashboard
         </h1>
@@ -360,18 +358,18 @@ export function DashboardPage() {
       <section aria-labelledby="dashboard-heading" className="space-y-6">
         <h1
           id="dashboard-heading"
-          className="font-display text-2xl font-bold tracking-tight text-[#0f172a] dark:text-white"
+          className="font-display text-2xl font-bold tracking-tight text-heading"
         >
           Dashboard
         </h1>
 
-        <div className="rounded-2xl border border-[#e4ddd0] bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="font-display text-lg font-bold text-[#0f172a] dark:text-white">
+        <div className="card p-6">
+          <h2 className="font-display text-lg font-bold text-heading">
             How it works
           </h2>
-          <ol className="mt-4 grid gap-4 text-sm text-slate-600 sm:grid-cols-3 dark:text-slate-300">
-            <li className="rounded-xl bg-[#faf7f2] p-4 dark:bg-slate-800/70">
-              <p className="font-semibold text-[#e0533c]">
+          <ol className="mt-4 grid gap-4 text-sm text-body sm:grid-cols-3">
+            <li className="card-inset p-4">
+              <p className="font-semibold text-mint">
                 1. Upload your CSVs
               </p>
               <p className="mt-1 text-xs leading-relaxed">
@@ -379,8 +377,8 @@ export function DashboardPage() {
                 named so you can fix them before importing.
               </p>
             </li>
-            <li className="rounded-xl bg-[#faf7f2] p-4 dark:bg-slate-800/70">
-              <p className="font-semibold text-[#e0533c]">
+            <li className="card-inset p-4">
+              <p className="font-semibold text-mint">
                 2. Check Data Trust
               </p>
               <p className="mt-1 text-xs leading-relaxed">
@@ -388,8 +386,8 @@ export function DashboardPage() {
                 appear as hatched gaps, never zeros.
               </p>
             </li>
-            <li className="rounded-xl bg-[#faf7f2] p-4 dark:bg-slate-800/70">
-              <p className="font-semibold text-[#e0533c]">
+            <li className="card-inset p-4">
+              <p className="font-semibold text-mint">
                 3. Spot coverage gaps
               </p>
               <p className="mt-1 text-xs leading-relaxed">
@@ -415,38 +413,32 @@ export function DashboardPage() {
   return (
     <section aria-labelledby="dashboard-heading" className="space-y-6">
       {/* Hero Banner */}
-      <div className="animate-enter rounded-2xl border border-[#e4ddd0] bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+      <div className="animate-enter card card-accent p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#e0533c]">
+            <p className="text-xs font-semibold uppercase tracking-widest text-mint">
               Honest Impact Overview
             </p>
             <h1
               id="dashboard-heading"
-              className="font-display mt-2 text-4xl font-bold tracking-tight text-[#0f172a] sm:text-5xl dark:text-white"
+              className="font-display mt-2 text-4xl font-bold tracking-tight text-heading sm:text-5xl"
             >
               <span className="font-mono-num">
                 {animatedTotal.toLocaleString()}
               </span>{' '}
-              <span className="text-2xl font-semibold text-slate-600 sm:text-3xl dark:text-slate-300">
+              <span className="text-2xl font-semibold text-body sm:text-3xl">
                 services delivered
               </span>
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-body">
               {heroInsight ??
                 'Upload a Regions CSV with population counts to unlock per-1,000 coverage insights.'}
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <Link
-                to="/map"
-                className="rounded-xl bg-[#0f172a] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-[#e0533c] dark:hover:bg-[#c6412b]"
-              >
+              <Link to="/map" className="btn btn-primary">
                 Explore coverage map
               </Link>
-              <Link
-                to="/upload"
-                className="rounded-xl border border-[#e4ddd0] bg-[#faf7f2] px-4 py-2 text-xs font-semibold text-[#0f172a] transition-colors hover:bg-[#f1ebe1] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-              >
+              <Link to="/upload" className="btn btn-secondary">
                 Upload more CSVs
               </Link>
             </div>
@@ -461,14 +453,14 @@ export function DashboardPage() {
         {/* Card 1 */}
         <article
           style={{ animationDelay: '40ms' }}
-          className={`animate-enter rounded-2xl border bg-white p-5 transition-all hover:-translate-y-0.5 dark:bg-slate-900 ${cardBorderGlow}`}
+          className={`animate-enter card card-hover p-5 ${cardBorderGlow}`}
         >
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="font-sans text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              <h2 className="label-sm font-sans">
                 1. Serving more than last period?
               </h2>
-              <p className="font-mono-num mt-2 text-2xl font-bold text-[#0f172a] dark:text-white">
+              <p className="font-mono-num mt-2 text-2xl font-bold text-heading">
                 {mom.currentValue !== null
                   ? `${mom.currentValue.toLocaleString()}`
                   : '—'}
@@ -479,12 +471,12 @@ export function DashboardPage() {
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <TrendChip pct={mom.percentChange} />
             {mom.currentLabel && (
-              <span className="text-[11px] text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] text-muted">
                 {mom.currentLabel}
               </span>
             )}
           </div>
-          <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1.5 text-xs text-muted">
             3-month trend:{' '}
             {qoq.percentChange !== null
               ? `${qoq.percentChange > 0 ? '+' : ''}${qoq.percentChange}% (${qoq.currentLabel})`
@@ -496,34 +488,34 @@ export function DashboardPage() {
         {/* Card 2 */}
         <article
           style={{ animationDelay: '90ms' }}
-          className={`animate-enter rounded-2xl border bg-white p-5 transition-all hover:-translate-y-0.5 dark:bg-slate-900 ${cardBorderGlow}`}
+          className={`animate-enter card card-hover p-5 ${cardBorderGlow}`}
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h2 className="font-sans text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              <h2 className="label-sm font-sans">
                 2. Least covered per 1,000
               </h2>
-              <p className="font-display mt-2 truncate text-2xl font-bold text-[#0f172a] dark:text-white">
+              <p className="font-display mt-2 truncate text-2xl font-bold text-heading">
                 {leastCovered.length > 0 ? leastCovered[0].region : 'No data'}
               </p>
             </div>
-            <Sparkline values={sparkCoverage} stroke="#d97706" />
+            <Sparkline values={sparkCoverage} stroke="#F5B83D" />
           </div>
           {leastCovered.length > 0 ? (
-            <ol className="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300">
+            <ol className="mt-2 space-y-1 text-xs text-body">
               {leastCovered.map((r, idx) => (
                 <li key={r.region} className="flex justify-between">
                   <span className="truncate">
                     {idx + 1}. {r.region}
                   </span>
-                  <span className="font-mono-num font-semibold text-[#0f172a] dark:text-white">
+                  <span className="font-mono-num font-semibold text-heading">
                     {r.served_per_1000} / 1k
                   </span>
                 </li>
               ))}
             </ol>
           ) : (
-            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-2 text-xs text-muted">
               Upload region populations to rank coverage.
             </p>
           )}
@@ -533,26 +525,26 @@ export function DashboardPage() {
         {/* Card 3 */}
         <article
           style={{ animationDelay: '140ms' }}
-          className={`animate-enter rounded-2xl border bg-white p-5 transition-all hover:-translate-y-0.5 dark:bg-slate-900 ${cardBorderGlow}`}
+          className={`animate-enter card card-hover p-5 ${cardBorderGlow}`}
         >
-          <h2 className="font-sans text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+          <h2 className="label-sm font-sans">
             3. Lowest cost per beneficiary
           </h2>
           {serviceCosts.length > 0 ? (
             <>
-              <p className="font-display mt-2 text-2xl font-bold text-[#0f172a] dark:text-white">
+              <p className="font-display mt-2 text-2xl font-bold text-heading">
                 {serviceCosts[0].serviceType}
               </p>
-              <p className="font-mono-num mt-1 text-sm font-bold text-emerald-700 dark:text-emerald-400">
+              <p className="font-mono-num mt-1 text-sm font-bold text-mint">
                 ${serviceCosts[0].costPerBeneficiary.toFixed(2)} / beneficiary
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-muted">
                 Across {serviceCosts[0].totalBeneficiaries.toLocaleString()}{' '}
                 beneficiaries
               </p>
             </>
           ) : (
-            <p className="mt-2 text-xl font-bold text-slate-500 dark:text-slate-400">
+            <p className="mt-2 text-xl font-bold text-muted">
               cost not provided
             </p>
           )}
@@ -562,22 +554,22 @@ export function DashboardPage() {
         {/* Card 4 */}
         <article
           style={{ animationDelay: '190ms' }}
-          className={`animate-enter rounded-2xl border bg-white p-5 transition-all hover:-translate-y-0.5 dark:bg-slate-900 ${cardBorderGlow}`}
+          className={`animate-enter card card-hover p-5 ${cardBorderGlow}`}
         >
-          <h2 className="font-sans text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+          <h2 className="label-sm font-sans">
             4. Which months are missing data?
           </h2>
-          <p className="font-mono-num mt-2 text-2xl font-bold text-[#0f172a] dark:text-white">
+          <p className="font-mono-num mt-2 text-2xl font-bold text-heading">
             {missingMonths.length === 0
               ? 'No gaps'
               : `${missingMonths.length} gap${missingMonths.length === 1 ? '' : 's'}`}
           </p>
           {missingMonths.length > 0 ? (
-            <p className="mt-1.5 inline-block rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-950 dark:bg-amber-950/70 dark:text-amber-200">
+            <p className="mt-1.5 chip chip-amber">
               Missing: {missingMonths.map((m) => m.label).join(', ')}
             </p>
           ) : (
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-muted">
               Every month in range has uploaded records.
             </p>
           )}
@@ -587,15 +579,15 @@ export function DashboardPage() {
         {/* Card 5 */}
         <article
           style={{ animationDelay: '240ms' }}
-          className={`animate-enter rounded-2xl border bg-white p-5 transition-all hover:-translate-y-0.5 dark:bg-slate-900 ${cardBorderGlow}`}
+          className={`animate-enter card card-hover p-5 ${cardBorderGlow}`}
         >
-          <h2 className="font-sans text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+          <h2 className="label-sm font-sans">
             5. How complete is our data?
           </h2>
-          <p className="font-mono-num mt-2 text-2xl font-bold text-[#0f172a] dark:text-white">
+          <p className="font-mono-num mt-2 text-2xl font-bold text-heading">
             {completenessDisplay}
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-muted">
             {Number(quality?.rejected_rows ?? 0).toLocaleString()} rejected of{' '}
             {Number(quality?.total_rows ?? 0).toLocaleString()} uploaded rows
           </p>
@@ -604,13 +596,13 @@ export function DashboardPage() {
       </div>
 
       {/* Monthly Beneficiaries Smooth Area Chart */}
-      <div className="rounded-2xl border border-[#e4ddd0] bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="card p-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="font-display text-lg font-bold text-[#0f172a] dark:text-white">
+            <h2 className="font-display text-lg font-bold text-heading">
               Monthly beneficiaries trend
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 text-xs text-muted">
               Hatched grey bands mark &ldquo;No data uploaded&rdquo; months
               (never zero-filled).
             </p>
@@ -620,7 +612,7 @@ export function DashboardPage() {
             <div>
               <label
                 htmlFor="trend-region"
-                className="block text-xs font-medium text-slate-600 dark:text-slate-400"
+                className="block text-xs font-medium text-body"
               >
                 Region
               </label>
@@ -628,7 +620,7 @@ export function DashboardPage() {
                 id="trend-region"
                 value={regionFilter}
                 onChange={(e) => setRegionFilter(e.target.value)}
-                className="mt-1 rounded-xl border border-[#e4ddd0] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="field mt-1"
               >
                 <option value="ALL">All regions</option>
                 {regionOptions.map((name) => (
@@ -642,7 +634,7 @@ export function DashboardPage() {
             <div>
               <label
                 htmlFor="trend-start"
-                className="block text-xs font-medium text-slate-600 dark:text-slate-400"
+                className="block text-xs font-medium text-body"
               >
                 From month
               </label>
@@ -651,14 +643,14 @@ export function DashboardPage() {
                 type="month"
                 value={startMonth}
                 onChange={(e) => setStartMonth(e.target.value)}
-                className="mt-1 rounded-xl border border-[#e4ddd0] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="field mt-1"
               />
             </div>
 
             <div>
               <label
                 htmlFor="trend-end"
-                className="block text-xs font-medium text-slate-600 dark:text-slate-400"
+                className="block text-xs font-medium text-body"
               >
                 To month
               </label>
@@ -667,7 +659,7 @@ export function DashboardPage() {
                 type="month"
                 value={endMonth}
                 onChange={(e) => setEndMonth(e.target.value)}
-                className="mt-1 rounded-xl border border-[#e4ddd0] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="field mt-1"
               />
             </div>
 
@@ -679,7 +671,7 @@ export function DashboardPage() {
                   setStartMonth('')
                   setEndMonth('')
                 }}
-                className="rounded-xl border border-[#e4ddd0] bg-[#faf7f2] px-3 py-1.5 text-xs font-semibold text-[#e0533c] hover:bg-[#f1ebe1] dark:border-slate-700 dark:bg-slate-800"
+                className="btn btn-ghost btn-sm"
               >
                 Clear filters
               </button>
@@ -689,7 +681,7 @@ export function DashboardPage() {
 
         <div className="mt-5 h-76 w-full">
           {chartData.length === 0 ? (
-            <div className="flex h-full items-center justify-center rounded-xl border border-dashed border-[#e4ddd0] text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+            <div className="flex h-full items-center justify-center rounded-xl border border-dashed border-line text-sm text-muted">
               No records match the selected filters.
             </div>
           ) : (
@@ -700,8 +692,8 @@ export function DashboardPage() {
               >
                 <defs>
                   <linearGradient id="area-coral" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#e0533c" stopOpacity={0.32} />
-                    <stop offset="100%" stopColor="#e0533c" stopOpacity={0.02} />
+                    <stop offset="0%" stopColor="#64F5C2" stopOpacity={0.32} />
+                    <stop offset="100%" stopColor="#64F5C2" stopOpacity={0.02} />
                   </linearGradient>
                   <pattern
                     id="gap-hatch"
@@ -713,7 +705,7 @@ export function DashboardPage() {
                     <rect
                       width="8"
                       height="8"
-                      fill="#94a3b8"
+                      fill="#526B80"
                       fillOpacity="0.14"
                     />
                     <line
@@ -721,7 +713,7 @@ export function DashboardPage() {
                       y1="0"
                       x2="0"
                       y2="8"
-                      stroke="#94a3b8"
+                      stroke="#526B80"
                       strokeWidth="2"
                       strokeOpacity="0.55"
                     />
@@ -729,14 +721,14 @@ export function DashboardPage() {
                 </defs>
                 <CartesianGrid
                   strokeDasharray="3 3"
-                  stroke="#94a3b8"
+                  stroke="#526B80"
                   strokeOpacity={0.25}
                 />
                 <XAxis
                   dataKey="label"
-                  tick={{ fontSize: 12, fill: '#64748b' }}
+                  tick={{ fontSize: 12, fill: '#6F8794' }}
                 />
-                <YAxis tick={{ fontSize: 12, fill: '#64748b' }} />
+                <YAxis tick={{ fontSize: 12, fill: '#6F8794' }} />
                 <Tooltip content={<CustomTrendTooltip />} />
                 <Bar
                   dataKey="gapBand"
@@ -747,10 +739,10 @@ export function DashboardPage() {
                 <Area
                   type="monotone"
                   dataKey="total_beneficiaries"
-                  stroke="#e0533c"
+                  stroke="#64F5C2"
                   strokeWidth={2.5}
                   fill="url(#area-coral)"
-                  dot={{ r: 4, fill: '#e0533c', strokeWidth: 2, stroke: '#fff' }}
+                  dot={{ r: 4, fill: '#64F5C2', strokeWidth: 2, stroke: '#0D141B' }}
                   connectNulls={false}
                 />
               </ComposedChart>

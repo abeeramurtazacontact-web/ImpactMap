@@ -7,19 +7,16 @@ const LEVEL_STYLES: Record<
   { pill: string; panel: string }
 > = {
   green: {
-    pill: 'border-[#9fe870] bg-[#e2f6d5] text-[#163300] hover:bg-[#cfe8b8]',
-    panel:
-      'border-[#9fe870] bg-[#e2f6d5]/70 text-[#163300]',
+    pill: 'border-mint/40 bg-accent-soft text-accent hover:bg-mint/20',
+    panel: 'border-mint/40 bg-accent-soft text-accent',
   },
   amber: {
-    pill: 'border-[#f5b83d] bg-[#f5b83d]/15 text-[#7a5607] hover:bg-[#f5b83d]/25',
-    panel:
-      'border-[#f5b83d] bg-[#f5b83d]/10 text-[#7a5607]',
+    pill: 'border-amber/50 bg-amber/10 text-[#e0a52f] hover:bg-amber/20',
+    panel: 'border-amber/40 bg-amber/10 text-[#e0a52f]',
   },
   red: {
-    pill: 'border-[#ff6b5b] bg-[#ff6b5b]/10 text-[#a03528] hover:bg-[#ff6b5b]/20',
-    panel:
-      'border-[#ff6b5b] bg-[#ff6b5b]/10 text-[#a03528]',
+    pill: 'border-coral/50 bg-coral/10 text-[#ff9d90] hover:bg-coral/20',
+    panel: 'border-coral/40 bg-coral/10 text-[#ff9d90]',
   },
 }
 

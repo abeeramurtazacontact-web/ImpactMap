@@ -99,7 +99,7 @@ export function ReportPage() {
   if (loading) {
     return (
       <section aria-labelledby="report-heading" className="space-y-6">
-        <h1 id="report-heading" className="hero-display text-4xl text-[#163300] dark:text-[#f2f7ec]">
+        <h1 id="report-heading" className="hero-display text-4xl text-heading">
           Funder report
         </h1>
         <LoadingSkeleton cards={3} />
@@ -110,7 +110,7 @@ export function ReportPage() {
   if (error) {
     return (
       <section aria-labelledby="report-heading" className="space-y-6">
-        <h1 id="report-heading" className="hero-display text-4xl text-[#163300] dark:text-[#f2f7ec]">
+        <h1 id="report-heading" className="hero-display text-4xl text-heading">
           Funder report
         </h1>
         <ErrorState message={error} onRetry={() => window.location.reload()} />
@@ -121,7 +121,7 @@ export function ReportPage() {
   if ((quality?.total_rows ?? 0) === 0 && records.length === 0) {
     return (
       <section aria-labelledby="report-heading" className="space-y-6">
-        <h1 id="report-heading" className="hero-display text-4xl text-[#163300] dark:text-[#f2f7ec]">
+        <h1 id="report-heading" className="hero-display text-4xl text-heading">
           Funder report
         </h1>
         <EmptyDataState
@@ -137,14 +137,14 @@ export function ReportPage() {
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="label-sm uppercase tracking-widest">Illustrative data</p>
-          <h1 id="report-heading" className="hero-display mt-1 text-4xl text-[#163300] dark:text-[#f2f7ec]">
+          <h1 id="report-heading" className="hero-display mt-1 text-4xl text-heading">
             One-page funder report
           </h1>
         </div>
         <button
           type="button"
           onClick={() => window.print()}
-          className="btn-pill btn-primary btn-sm"
+          className="btn btn-primary btn-sm"
         >
           <Printer className="h-4 w-4" strokeWidth={1.75} />
           Print / Save as PDF
@@ -156,10 +156,10 @@ export function ReportPage() {
         <div className="print-card grid gap-6 sm:grid-cols-[1.4fr_1fr]">
           <div>
             <p className="label-sm uppercase tracking-widest">Headline</p>
-            <p className="hero-display mt-2 text-6xl text-[#163300]">
+            <p className="hero-display mt-2 text-6xl text-accent">
               {totalBeneficiaries.toLocaleString()}
             </p>
-            <p className="mt-1 text-sm text-[#454745]">
+            <p className="mt-1 text-sm text-body">
               people served across {new Set(records.map((r) => r.region)).size} regions
             </p>
             <DataTrustBadge trust={trust} />
@@ -168,16 +168,16 @@ export function ReportPage() {
         </div>
 
         {/* Trend with gaps */}
-        <div className="print-card border-t border-[#e5e9e0] pt-5">
+        <div className="print-card card-inset p-5">
           <p className="label-sm uppercase tracking-widest">Trend</p>
           <div className="mt-3 flex items-center gap-4">
             <Sparkline values={series.map((p) => p.total_beneficiaries)} />
-            <div className="text-sm text-[#454745]">
+            <div className="text-sm text-body">
               {gaps.length === 0 ? (
                 <p>Every month in range has data.</p>
               ) : (
                 <p className="flex items-start gap-2">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#f5b83d]" strokeWidth={1.75} />
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber" strokeWidth={1.75} />
                   {gaps.map((g) => g.label).join(', ')}{' '}
                   {gaps.length === 1 ? 'has' : 'have'} no data. We left the gap.
                 </p>
@@ -187,17 +187,17 @@ export function ReportPage() {
         </div>
 
         {/* Underserved list */}
-        <div className="print-card border-t border-[#e5e9e0] pt-5">
+        <div className="print-card card-inset p-5">
           <p className="label-sm uppercase tracking-widest">Least covered per 1,000</p>
           {underserved.length === 0 ? (
-            <p className="mt-2 text-sm text-[#454745]">
+            <p className="mt-2 text-sm text-body">
               Upload region populations to rank coverage.
             </p>
           ) : (
             <ol className="font-mono-num mt-3 space-y-1.5 text-sm">
               {underserved.map((r, i) => (
                 <li key={r.region} className="flex justify-between">
-                  <span className="font-sans font-semibold text-[#163300]">
+                  <span className="font-sans font-semibold text-heading">
                     {i + 1}. {r.region}
                   </span>
                   <span>{r.served_per_1000} per 1,000</span>
@@ -208,9 +208,9 @@ export function ReportPage() {
         </div>
 
         {/* Stress-test verdict (static framing) */}
-        <div className="print-card border-t border-[#e5e9e0] pt-5">
+        <div className="print-card card-inset p-5">
           <p className="label-sm uppercase tracking-widest">Stress test</p>
-          <p className="mt-2 text-sm leading-relaxed text-[#454745]">
+          <p className="mt-2 text-sm leading-relaxed text-body">
             Rankings were stress-tested against three scenarios: excluding
             low-confidence rows, filling missing populations with the median, and
             population 15% lower. See the Decide page for the live verdict on
@@ -219,11 +219,11 @@ export function ReportPage() {
         </div>
 
         {/* What this report cannot prove */}
-        <div className="print-card rounded-2xl border-2 border-dashed border-[#f5b83d] bg-[#f5b83d]/10 p-5">
-          <h2 className="text-base font-bold text-[#163300]">
+        <div className="print-card rounded-2xl border-2 border-dashed border-amber bg-amber/10 p-5">
+          <h2 className="text-base font-bold text-heading">
             What this report cannot prove
           </h2>
-          <ul className="mt-2 space-y-1 text-sm text-[#454745]">
+          <ul className="mt-2 space-y-1 text-sm text-body">
             <li>• That people served are unique individuals — repeat visits count each time.</li>
             <li>• That every region's population figure is current or accurate.</li>
             <li>

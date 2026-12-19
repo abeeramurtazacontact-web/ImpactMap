@@ -1,3 +1,4 @@
+import { CheckCircle2 } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { AuthLayout } from '../components/AuthLayout'
@@ -36,18 +37,19 @@ export function ForgotPasswordPage() {
         <div className="space-y-4">
           <div
             role="status"
-            className="rounded-lg border border-[#0f5257]/30 bg-[#e6f0f0] p-4 text-sm text-[#1a2426]"
+            className="flex items-start gap-3 rounded-xl border border-mint/40 bg-accent-soft p-4"
           >
-            <p className="font-medium">Reset link sent</p>
-            <p className="mt-1 text-[#485659]">
-              If an account exists for <span className="font-semibold">{email}</span>,
-              you’ll receive a password reset link shortly.
-            </p>
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-mint" strokeWidth={1.75} />
+            <div className="text-sm">
+              <p className="font-medium text-heading">Reset link sent</p>
+              <p className="mt-1 text-body">
+                If an account exists for{' '}
+                <span className="font-semibold text-heading">{email}</span>, you’ll
+                receive a password reset link shortly.
+              </p>
+            </div>
           </div>
-          <Link
-            to="/login"
-            className="block w-full rounded-lg bg-[#0f5257] px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#0b3f43]"
-          >
+          <Link to="/login" className="btn btn-secondary w-full">
             Back to sign in
           </Link>
         </div>
@@ -56,7 +58,7 @@ export function ForgotPasswordPage() {
           {error && (
             <div
               role="alert"
-              className="rounded-lg border border-red-300 bg-red-50 px-3.5 py-2.5 text-sm text-red-900"
+              className="rounded-xl border border-coral/40 bg-coral/10 px-3.5 py-2.5 text-sm text-coral"
             >
               {error}
             </div>
@@ -65,7 +67,7 @@ export function ForgotPasswordPage() {
           <div>
             <label
               htmlFor="forgot-email"
-              className="block text-sm font-medium text-[#1a2426]"
+              className="block text-sm font-medium text-body"
             >
               Email address
             </label>
@@ -77,24 +79,20 @@ export function ForgotPasswordPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1.5 block w-full rounded-lg border border-[#dcd7cc] bg-white px-3 py-2 text-sm text-[#1a2426] placeholder-[#6b7280] focus:border-[#0f5257]"
+              className="field mt-1.5"
               placeholder="you@organization.org"
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-lg bg-[#0f5257] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0b3f43] disabled:cursor-not-allowed disabled:opacity-60"
-          >
+          <button type="submit" disabled={submitting} className="btn btn-primary w-full">
             {submitting ? 'Sending reset link…' : 'Send reset link'}
           </button>
 
-          <p className="pt-2 text-center text-sm text-[#485659]">
+          <p className="pt-2 text-center text-sm text-muted">
             Remembered your password?{' '}
             <Link
               to="/login"
-              className="font-semibold text-[#0f5257] underline-offset-2 hover:underline"
+              className="font-semibold text-mint underline-offset-2 hover:text-mint-strong"
             >
               Sign in
             </Link>

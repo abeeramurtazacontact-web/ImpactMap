@@ -356,15 +356,17 @@ export function computeServiceTypeCosts(
   return results.sort((a, b) => a.costPerBeneficiary - b.costPerBeneficiary)
 }
 
+// Arctic Midnight × Electric Mint coverage scale: warm warning tones for the
+// least-served regions, resolving into electric mint for the best-covered.
 export const COVERAGE_COLORS = [
-  '#ff6b5b', // Lowest coverage (step 1 - coral)
-  '#f5b83d', // Low-moderate (step 2 - amber)
-  '#c3e883', // Moderate (step 3 - pale lime)
-  '#9fe870', // High (step 4 - lime)
-  '#5bb832', // Highest coverage (step 5 - deep lime)
+  '#FF7A6B', // Lowest coverage (step 1 - coral: clearly underserved)
+  '#F5B83D', // Low-moderate (step 2 - amber)
+  '#5FC9B8', // Moderate (step 3 - teal)
+  '#3FD9A6', // High (step 4 - mint strong)
+  '#64F5C2', // Highest coverage (step 5 - electric mint)
 ] as const
 
-export const NO_DATA_COLOR = '#c9cdc6'
+export const NO_DATA_COLOR = '#526B80'
 
 export interface CoverageScale {
   thresholds: number[] // 4 cutoffs separating 5 steps

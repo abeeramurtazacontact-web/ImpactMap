@@ -89,7 +89,7 @@ export function MapPage() {
       <section aria-labelledby="map-heading" className="space-y-6">
         <h1
           id="map-heading"
-          className="font-display text-2xl font-bold tracking-tight text-[#0f172a] dark:text-white"
+          className="font-display text-2xl font-bold tracking-tight text-heading"
         >
           Coverage Map
         </h1>
@@ -103,7 +103,7 @@ export function MapPage() {
       <section aria-labelledby="map-heading" className="space-y-6">
         <h1
           id="map-heading"
-          className="font-display text-2xl font-bold tracking-tight text-[#0f172a] dark:text-white"
+          className="font-display text-2xl font-bold tracking-tight text-heading"
         >
           Coverage Map
         </h1>
@@ -117,7 +117,7 @@ export function MapPage() {
       <section aria-labelledby="map-heading" className="space-y-6">
         <h1
           id="map-heading"
-          className="font-display text-2xl font-bold tracking-tight text-[#0f172a] dark:text-white"
+          className="font-display text-2xl font-bold tracking-tight text-heading"
         >
           Coverage Map
         </h1>
@@ -132,22 +132,22 @@ export function MapPage() {
         <div>
           <h1
             id="map-heading"
-            className="font-display text-2xl font-bold tracking-tight text-[#0f172a] dark:text-white"
+            className="font-display text-2xl font-bold tracking-tight text-heading"
           >
             Coverage Map
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-body">
             Circle size reflects population; color reflects services per 1,000
             people. Click any region for details.
           </p>
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#e4ddd0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] shadow-xs dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-card px-3.5 py-2 text-xs font-semibold text-heading shadow-xs">
           <input
             type="checkbox"
             checked={showNoData}
             onChange={(e) => setShowNoData(e.target.checked)}
-            className="h-4 w-4 accent-[#e0533c]"
+            className="h-4 w-4 accent-mint"
           />
           Show regions with no data
         </label>
@@ -156,14 +156,14 @@ export function MapPage() {
       {/* Dark Map + Optional Side Panel */}
       <div className="grid gap-5 lg:grid-cols-12">
         <div
-          className={`rounded-2xl border border-[#e4ddd0] bg-[#0f172a] p-4 shadow-md dark:border-slate-800 ${
+          className={`rounded-2xl border border-line bg-instrument p-4 shadow-md ${
             selectedRegion ? 'lg:col-span-8' : 'lg:col-span-12'
           }`}
         >
           {mappableRows.length === 0 && (
             <div
               role="status"
-              className="mb-4 rounded-xl border border-amber-400/40 bg-amber-950/60 px-3.5 py-2.5 text-xs font-medium text-amber-200"
+              className="mb-4 rounded-xl border border-amber/40 bg-amber/10 px-3.5 py-2.5 text-xs font-medium text-amber"
             >
               None of your regions have map coordinates (latitude and longitude)
               yet. Upload a Regions CSV on the Upload page to see them on the
@@ -171,11 +171,11 @@ export function MapPage() {
             </div>
           )}
 
-          <div className="relative h-[440px] w-full overflow-hidden rounded-xl border border-slate-800">
+          <div className="relative h-[440px] w-full overflow-hidden rounded-xl border border-line">
             <MapContainer
               center={mapCenter}
               zoom={mappableRows.length > 0 ? 11 : 2}
-              className="h-full w-full bg-[#0b1120]"
+              className="h-full w-full bg-instrument"
             >
               <TileLayer
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
@@ -208,8 +208,10 @@ export function MapPage() {
                     }}
                   >
                     <Popup>
-                      <div className="space-y-1 text-xs text-[#0f172a]">
-                        <p className="text-sm font-bold">{row.region}</p>
+                      <div className="space-y-1 text-xs text-body">
+                        <p className="text-sm font-bold text-heading">
+                          {row.region}
+                        </p>
                         <p>
                           <strong>Served:</strong>{' '}
                           {Number(row.beneficiaries_served).toLocaleString()}
@@ -245,9 +247,9 @@ export function MapPage() {
               })}
             </MapContainer>
 
-            {/* Frosted-Glass Legend */}
-            <div className="pointer-events-auto absolute bottom-3 left-3 right-3 z-[400] flex flex-wrap items-center gap-3 rounded-xl border border-white/15 bg-slate-900/80 px-3.5 py-2 text-[11px] text-slate-100 backdrop-blur-md">
-              <span className="font-semibold text-slate-300">
+            {/* Legend */}
+            <div className="pointer-events-auto absolute bottom-3 left-3 right-3 z-[400] flex flex-wrap items-center gap-3 rounded-xl border border-line bg-card px-3.5 py-2 text-[11px] text-body">
+              <span className="font-semibold text-heading">
                 Served / 1,000:
               </span>
               {COVERAGE_COLORS.map((color, idx) => (
@@ -263,7 +265,7 @@ export function MapPage() {
               <span className="inline-flex items-center gap-1.5">
                 <span
                   aria-hidden="true"
-                  className="inline-block h-2.5 w-2.5 rounded-full border border-dashed border-slate-300"
+                  className="inline-block h-2.5 w-2.5 rounded-full border border-dashed border-line-strong"
                   style={{ backgroundColor: NO_DATA_COLOR }}
                 />
                 No data
@@ -272,8 +274,8 @@ export function MapPage() {
           </div>
 
           {/* Permanent Caveat Bar */}
-          <div className="mt-3.5 flex items-start gap-2.5 rounded-xl border border-amber-400/30 bg-amber-950/40 px-3.5 py-2.5 text-xs text-amber-100">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+          <div className="mt-3.5 flex items-start gap-2.5 rounded-xl border border-amber/30 bg-amber/10 px-3.5 py-2.5 text-xs text-amber">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber" />
             <p>
               This map compares services delivered with population size. It does
               not measure need, quality, or people reached more than once.
@@ -285,14 +287,12 @@ export function MapPage() {
         {selectedRegion && (
           <aside
             aria-label={`Details for ${selectedRegion.region}`}
-            className="animate-enter rounded-2xl border border-[#e4ddd0] bg-white p-5 shadow-sm lg:col-span-4 dark:border-slate-800 dark:bg-slate-900"
+            className="animate-enter card p-5 lg:col-span-4"
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#e0533c]">
-                  Region Details
-                </p>
-                <h2 className="font-display mt-0.5 text-xl font-bold text-[#0f172a] dark:text-white">
+                <p className="label-sm">Region Details</p>
+                <h2 className="font-display mt-0.5 text-xl font-bold text-heading">
                   {selectedRegion.region}
                 </h2>
               </div>
@@ -300,49 +300,45 @@ export function MapPage() {
                 type="button"
                 aria-label="Close region details"
                 onClick={() => setSelectedRegion(null)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                className="rounded-lg p-1.5 text-muted transition-colors hover:bg-elevated hover:text-heading"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <dl className="mt-4 grid grid-cols-2 gap-3 text-xs">
-              <div className="rounded-xl bg-[#faf7f2] p-3 dark:bg-slate-800">
-                <dt className="text-slate-500 dark:text-slate-400">Served</dt>
-                <dd className="font-mono-num mt-1 text-lg font-bold text-[#0f172a] dark:text-white">
+              <div className="rounded-xl bg-subtle p-3">
+                <dt className="text-muted">Served</dt>
+                <dd className="font-mono-num mt-1 text-lg font-bold text-heading">
                   {Number(selectedRegion.beneficiaries_served).toLocaleString()}
                 </dd>
               </div>
-              <div className="rounded-xl bg-[#faf7f2] p-3 dark:bg-slate-800">
-                <dt className="text-slate-500 dark:text-slate-400">
-                  Population
-                </dt>
-                <dd className="font-mono-num mt-1 text-lg font-bold text-[#0f172a] dark:text-white">
+              <div className="rounded-xl bg-subtle p-3">
+                <dt className="text-muted">Population</dt>
+                <dd className="font-mono-num mt-1 text-lg font-bold text-heading">
                   {selectedRegion.population !== null
                     ? Number(selectedRegion.population).toLocaleString()
                     : 'No data'}
                 </dd>
               </div>
-              <div className="rounded-xl bg-[#faf7f2] p-3 dark:bg-slate-800">
-                <dt className="text-slate-500 dark:text-slate-400">
-                  Served / 1,000
-                </dt>
-                <dd className="font-mono-num mt-1 text-lg font-bold text-[#e0533c]">
+              <div className="rounded-xl bg-subtle p-3">
+                <dt className="text-muted">Served / 1,000</dt>
+                <dd className="font-mono-num mt-1 text-lg font-bold text-accent">
                   {selectedRegion.served_per_1000 !== null &&
                   selectedRegion.record_count > 0
                     ? selectedRegion.served_per_1000
                     : 'No data'}
                 </dd>
               </div>
-              <div className="rounded-xl bg-[#faf7f2] p-3 dark:bg-slate-800">
-                <dt className="text-slate-500 dark:text-slate-400">Records</dt>
-                <dd className="font-mono-num mt-1 text-lg font-bold text-[#0f172a] dark:text-white">
+              <div className="rounded-xl bg-subtle p-3">
+                <dt className="text-muted">Records</dt>
+                <dd className="font-mono-num mt-1 text-lg font-bold text-heading">
                   {Number(selectedRegion.record_count).toLocaleString()}
                 </dd>
               </div>
             </dl>
 
-            <div className="mt-4 space-y-1.5 border-t border-[#e4ddd0] pt-4 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+            <div className="mt-4 space-y-1.5 border-t border-line pt-4 text-xs text-body">
               <p>
                 <strong>Population source:</strong>{' '}
                 {selectedRegion.population_source ?? 'Not provided'}
@@ -355,7 +351,7 @@ export function MapPage() {
               </p>
             </div>
 
-            <div className="mt-4 rounded-xl border border-amber-300/60 bg-amber-50/70 p-3.5 text-xs leading-relaxed text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+            <div className="mt-4 rounded-xl border border-amber/40 bg-amber/10 p-3.5 text-xs leading-relaxed text-amber">
               <p className="font-semibold">What this data cannot prove</p>
               <p className="mt-1">
                 {selectedRegion.population === null
@@ -370,30 +366,30 @@ export function MapPage() {
       </div>
 
       {/* Table View */}
-      <div className="rounded-2xl border border-[#e4ddd0] bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="border-b border-[#e4ddd0] px-5 py-4 dark:border-slate-800">
-          <h2 className="font-display text-base font-bold text-[#0f172a] dark:text-white">
+      <div className="card">
+        <div className="border-b border-line px-5 py-4">
+          <h2 className="font-display text-base font-bold text-heading">
             Region coverage table ({visibleRows.length})
           </h2>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-muted">
             Click any row to open its detail panel. Regions missing coordinates
             or population counts remain listed.
           </p>
         </div>
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-[#e4ddd0] text-left text-xs dark:divide-slate-800">
-            <thead className="bg-[#faf7f2] text-slate-600 dark:bg-slate-800/70 dark:text-slate-300">
+          <table className="min-w-full divide-y divide-line text-left text-xs">
+            <thead className="bg-subtle">
               <tr>
-                <th className="px-4 py-3 font-semibold">Region</th>
-                <th className="px-4 py-3 font-semibold">Served</th>
-                <th className="px-4 py-3 font-semibold">Population</th>
-                <th className="px-4 py-3 font-semibold">Served / 1,000</th>
-                <th className="px-4 py-3 font-semibold">Records</th>
-                <th className="px-4 py-3 font-semibold">Coordinates</th>
-                <th className="px-4 py-3 font-semibold">Source &amp; date</th>
+                <th className="label-sm px-4 py-3">Region</th>
+                <th className="label-sm px-4 py-3">Served</th>
+                <th className="label-sm px-4 py-3">Population</th>
+                <th className="label-sm px-4 py-3">Served / 1,000</th>
+                <th className="label-sm px-4 py-3">Records</th>
+                <th className="label-sm px-4 py-3">Coordinates</th>
+                <th className="label-sm px-4 py-3">Source &amp; date</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e4ddd0] dark:divide-slate-800">
+            <tbody className="divide-y divide-line">
               {visibleRows.map((row) => {
                 const hasData =
                   row.served_per_1000 !== null && row.record_count > 0
@@ -401,39 +397,39 @@ export function MapPage() {
                   <tr
                     key={row.region}
                     onClick={() => setSelectedRegion(row)}
-                    className="cursor-pointer transition-colors hover:bg-[#faf7f2] dark:hover:bg-slate-800/60"
+                    className="cursor-pointer transition-colors hover:bg-elevated"
                   >
-                    <td className="px-4 py-3 font-semibold text-[#0f172a] dark:text-white">
+                    <td className="px-4 py-3 font-semibold text-heading">
                       {row.region}
                     </td>
-                    <td className="font-mono-num px-4 py-3 text-slate-700 dark:text-slate-300">
+                    <td className="font-mono-num px-4 py-3 text-body">
                       {Number(row.beneficiaries_served).toLocaleString()}
                     </td>
-                    <td className="font-mono-num px-4 py-3 text-slate-700 dark:text-slate-300">
+                    <td className="font-mono-num px-4 py-3 text-body">
                       {row.population !== null
                         ? Number(row.population).toLocaleString()
                         : 'No data'}
                     </td>
                     <td className="font-mono-num px-4 py-3 font-semibold">
                       {hasData ? (
-                        <span className="text-[#e0533c]">
+                        <span className="text-accent">
                           {row.served_per_1000}
                         </span>
                       ) : (
-                        <span className="bg-hatched-gap rounded px-2 py-0.5 text-slate-600 dark:text-slate-300">
+                        <span className="bg-hatched-gap rounded px-2 py-0.5 text-muted">
                           No data
                         </span>
                       )}
                     </td>
-                    <td className="font-mono-num px-4 py-3 text-slate-700 dark:text-slate-300">
+                    <td className="font-mono-num px-4 py-3 text-body">
                       {Number(row.record_count).toLocaleString()}
                     </td>
-                    <td className="px-4 py-3 text-slate-500 dark:text-slate-400">
+                    <td className="px-4 py-3 text-muted">
                       {row.lat !== null && row.lng !== null
                         ? `${row.lat.toFixed(3)}, ${row.lng.toFixed(3)}`
                         : 'Missing'}
                     </td>
-                    <td className="px-4 py-3 text-slate-500 dark:text-slate-400">
+                    <td className="px-4 py-3 text-muted">
                       {row.population_source ?? '—'}
                       {row.population_date
                         ? ` (${formatShortDate(row.population_date)})`

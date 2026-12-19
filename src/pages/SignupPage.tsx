@@ -55,12 +55,12 @@ export function SignupPage() {
       >
         <div
           role="status"
-          className="rounded-lg border border-[#0f5257]/30 bg-[#e6f0f0] p-4 text-sm text-[#1a2426]"
+          className="rounded-xl border border-mint/40 bg-accent-soft p-4 text-sm text-heading"
         >
           <p className="font-medium">
             Confirmation email sent to <span className="font-semibold">{email}</span>.
           </p>
-          <p className="mt-1.5 text-[#485659]">
+          <p className="mt-1.5 text-body">
             Open the link in that email to confirm your address, then sign in to
             access your dashboard.
           </p>
@@ -68,7 +68,7 @@ export function SignupPage() {
 
         <Link
           to="/login"
-          className="mt-6 block w-full rounded-lg bg-[#0f5257] px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#0b3f43]"
+          className="btn btn-primary mt-6 w-full"
         >
           Go to sign in
         </Link>
@@ -85,7 +85,7 @@ export function SignupPage() {
         {error && (
           <div
             role="alert"
-            className="rounded-lg border border-red-300 bg-red-50 px-3.5 py-2.5 text-sm text-red-900"
+            className="rounded-xl border border-coral/40 bg-coral/10 px-3.5 py-2.5 text-sm text-coral"
           >
             {error}
           </div>
@@ -94,7 +94,7 @@ export function SignupPage() {
         <div>
           <label
             htmlFor="signup-org"
-            className="block text-sm font-medium text-[#1a2426]"
+            className="block text-sm font-medium text-body"
           >
             Organization name
           </label>
@@ -106,7 +106,7 @@ export function SignupPage() {
             required
             value={orgName}
             onChange={(e) => setOrgName(e.target.value)}
-            className="mt-1.5 block w-full rounded-lg border border-[#dcd7cc] bg-white px-3 py-2 text-sm text-[#1a2426] placeholder-[#6b7280] focus:border-[#0f5257]"
+            className="field mt-1.5"
             placeholder="e.g., Community Health Partners"
           />
         </div>
@@ -114,7 +114,7 @@ export function SignupPage() {
         <div>
           <label
             htmlFor="signup-email"
-            className="block text-sm font-medium text-[#1a2426]"
+            className="block text-sm font-medium text-body"
           >
             Email address
           </label>
@@ -126,7 +126,7 @@ export function SignupPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1.5 block w-full rounded-lg border border-[#dcd7cc] bg-white px-3 py-2 text-sm text-[#1a2426] placeholder-[#6b7280] focus:border-[#0f5257]"
+            className="field mt-1.5"
             placeholder="you@organization.org"
           />
         </div>
@@ -134,7 +134,7 @@ export function SignupPage() {
         <div>
           <label
             htmlFor="signup-password"
-            className="block text-sm font-medium text-[#1a2426]"
+            className="block text-sm font-medium text-body"
           >
             Password
           </label>
@@ -148,10 +148,10 @@ export function SignupPage() {
             aria-describedby="signup-password-hint"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1.5 block w-full rounded-lg border border-[#dcd7cc] bg-white px-3 py-2 text-sm text-[#1a2426] placeholder-[#6b7280] focus:border-[#0f5257]"
+            className="field mt-1.5"
             placeholder="At least 8 characters"
           />
-          <p id="signup-password-hint" className="mt-1 text-xs text-[#485659]">
+          <p id="signup-password-hint" className="mt-1 text-xs text-muted">
             Minimum {MIN_PASSWORD_LENGTH} characters.
           </p>
         </div>
@@ -159,17 +159,17 @@ export function SignupPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-xl bg-[#0f172a] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#e0533c] dark:hover:bg-[#c6412b]"
+          className="btn btn-primary w-full"
         >
           {submitting ? 'Creating account…' : 'Create account'}
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+      <p className="mt-6 text-center text-sm text-muted">
         Already have an account?{' '}
         <Link
           to="/login"
-          className="font-semibold text-[#e0533c] underline-offset-2 hover:underline"
+          className="font-semibold text-mint underline-offset-2 hover:text-mint-strong"
         >
           Sign in
         </Link>

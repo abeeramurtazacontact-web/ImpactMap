@@ -6,10 +6,10 @@ function AuthLoadingScreen() {
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-screen flex-col items-center justify-center bg-[#f6f4ef] px-4 text-[#1a2426]"
+      className="flex min-h-screen flex-col items-center justify-center bg-canvas px-4 text-body"
     >
-      <div className="h-9 w-9 animate-spin rounded-full border-4 border-[#dcd7cc] border-t-[#0f5257]" />
-      <p className="mt-4 text-sm font-medium text-[#485659]">
+      <div className="h-9 w-9 animate-spin rounded-full border-4 border-line border-t-accent" />
+      <p className="mt-4 text-sm font-medium text-muted">
         Checking your session…
       </p>
     </div>

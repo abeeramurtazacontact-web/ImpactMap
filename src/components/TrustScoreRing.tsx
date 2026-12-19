@@ -3,9 +3,9 @@ import { useState } from 'react'
 import type { TrustScoreResult } from '../lib/analytics'
 
 const RING_COLORS = {
-  green: { stroke: '#5bb832', badge: 'text-[#5bb832]' },
-  amber: { stroke: '#f5b83d', badge: 'text-[#a9790f]' },
-  red: { stroke: '#ff6b5b', badge: 'text-[#ff6b5b]' },
+  green: { stroke: '#64F5C2', badge: 'text-accent' },
+  amber: { stroke: '#F5B83D', badge: 'text-[#e0a52f]' },
+  red: { stroke: '#FF7A6B', badge: 'text-[#ff9d90]' },
 } as const
 
 export function TrustScoreRing({ trustScore }: { trustScore: TrustScoreResult }) {
@@ -32,7 +32,7 @@ export function TrustScoreRing({ trustScore }: { trustScore: TrustScoreResult })
               fill="none"
               stroke="currentColor"
               strokeWidth="9"
-              className="text-[#e5e9e0] dark:text-[#29431c]"
+              className="text-line"
             />
             <circle
               cx="50"
@@ -48,10 +48,10 @@ export function TrustScoreRing({ trustScore }: { trustScore: TrustScoreResult })
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="font-mono-num text-2xl font-bold text-[#163300] dark:text-[#f2f7ec]">
+            <span className="font-mono-num text-2xl font-bold text-heading">
               {trustScore.score}
             </span>
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#868685]">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted">
               / 100
             </span>
           </div>
@@ -59,10 +59,8 @@ export function TrustScoreRing({ trustScore }: { trustScore: TrustScoreResult })
 
         <div>
           <div className="flex items-center gap-1.5">
-            <span className="label-sm uppercase tracking-widest">
-              Data Trust Score
-            </span>
-            <Info className="h-3.5 w-3.5 text-[#868685] group-hover:text-[#163300]" strokeWidth={1.75} />
+            <span className="label-sm">Data Trust Score</span>
+            <Info className="h-3.5 w-3.5 text-muted" strokeWidth={1.75} />
           </div>
           <p className={`mt-1 text-sm font-bold ${colors.badge}`}>
             {trustScore.level === 'green'
@@ -71,14 +69,14 @@ export function TrustScoreRing({ trustScore }: { trustScore: TrustScoreResult })
                 ? 'Use with care'
                 : 'Weak evidence'}
           </p>
-          <p className="mt-0.5 text-xs text-[#868685]">
+          <p className="mt-0.5 text-xs text-muted">
             Tap to see how this score is built
           </p>
         </div>
       </button>
 
       {open && (
-        <div className="mt-2 max-w-sm rounded-2xl border border-[#e5e9e0] bg-white p-3.5 text-xs leading-relaxed text-[#454745] shadow-sm dark:border-[#29431c] dark:bg-[#16300d] dark:text-[#b8c9ae]">
+        <div className="mt-2 max-w-sm rounded-2xl border border-line bg-card p-3.5 text-xs leading-relaxed text-body shadow-sm">
           {trustScore.explanation}
         </div>
       )}

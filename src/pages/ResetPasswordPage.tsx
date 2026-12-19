@@ -1,3 +1,4 @@
+import { CheckCircle2 } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AuthLayout } from '../components/AuthLayout'
@@ -48,7 +49,7 @@ export function ResetPasswordPage() {
         subtitle="Please wait while we verify your recovery session."
       >
         <div role="status" className="flex items-center justify-center py-6">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#dcd7cc] border-t-[#0f5257]" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-line border-t-mint" />
         </div>
       </AuthLayout>
     )
@@ -62,15 +63,12 @@ export function ResetPasswordPage() {
       >
         <div
           role="alert"
-          className="rounded-lg border border-amber-300 bg-[#fef3c7] p-4 text-sm text-amber-950"
+          className="rounded-xl border border-amber/40 bg-amber/10 p-4 text-sm text-amber"
         >
           No active recovery session was found. Password reset links expire
           after a short time or can only be used once.
         </div>
-        <Link
-          to="/forgot-password"
-          className="mt-6 block w-full rounded-lg bg-[#0f5257] px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#0b3f43]"
-        >
+        <Link to="/forgot-password" className="btn btn-primary mt-6 w-full">
           Request a new reset link
         </Link>
       </AuthLayout>
@@ -85,14 +83,17 @@ export function ResetPasswordPage() {
       >
         <div
           role="status"
-          className="rounded-lg border border-[#0f5257]/30 bg-[#e6f0f0] p-4 text-sm text-[#1a2426]"
+          className="flex items-start gap-3 rounded-xl border border-mint/40 bg-accent-soft p-4"
         >
-          Your password has been updated successfully.
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-mint" strokeWidth={1.75} />
+          <p className="text-sm text-heading">
+            Your password has been updated successfully.
+          </p>
         </div>
         <button
           type="button"
           onClick={() => navigate('/dashboard', { replace: true })}
-          className="mt-6 w-full rounded-lg bg-[#0f5257] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0b3f43]"
+          className="btn btn-primary mt-6 w-full"
         >
           Continue to Dashboard
         </button>
@@ -109,7 +110,7 @@ export function ResetPasswordPage() {
         {error && (
           <div
             role="alert"
-            className="rounded-lg border border-red-300 bg-red-50 px-3.5 py-2.5 text-sm text-red-900"
+            className="rounded-xl border border-coral/40 bg-coral/10 px-3.5 py-2.5 text-sm text-coral"
           >
             {error}
           </div>
@@ -118,7 +119,7 @@ export function ResetPasswordPage() {
         <div>
           <label
             htmlFor="reset-password"
-            className="block text-sm font-medium text-[#1a2426]"
+            className="block text-sm font-medium text-body"
           >
             New password
           </label>
@@ -131,7 +132,7 @@ export function ResetPasswordPage() {
             minLength={MIN_PASSWORD_LENGTH}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1.5 block w-full rounded-lg border border-[#dcd7cc] bg-white px-3 py-2 text-sm text-[#1a2426] placeholder-[#6b7280] focus:border-[#0f5257]"
+            className="field mt-1.5"
             placeholder="At least 8 characters"
           />
         </div>
@@ -139,7 +140,7 @@ export function ResetPasswordPage() {
         <div>
           <label
             htmlFor="reset-confirm-password"
-            className="block text-sm font-medium text-[#1a2426]"
+            className="block text-sm font-medium text-body"
           >
             Confirm new password
           </label>
@@ -152,16 +153,12 @@ export function ResetPasswordPage() {
             minLength={MIN_PASSWORD_LENGTH}
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            className="mt-1.5 block w-full rounded-lg border border-[#dcd7cc] bg-white px-3 py-2 text-sm text-[#1a2426] placeholder-[#6b7280] focus:border-[#0f5257]"
+            className="field mt-1.5"
             placeholder="Re-enter your new password"
           />
         </div>
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full rounded-lg bg-[#0f5257] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0b3f43] disabled:cursor-not-allowed disabled:opacity-60"
-        >
+        <button type="submit" disabled={submitting} className="btn btn-primary w-full">
           {submitting ? 'Updating password…' : 'Update password'}
         </button>
       </form>

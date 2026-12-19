@@ -93,7 +93,7 @@ export function LoginPage() {
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-sm text-red-900 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200"
+            className="rounded-xl border border-coral/40 bg-coral/10 px-3.5 py-2.5 text-sm text-coral"
           >
             {error}
           </div>
@@ -102,7 +102,7 @@ export function LoginPage() {
         {demoNotice && (
           <div
             role="status"
-            className="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs leading-relaxed text-amber-950 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-200"
+            className="rounded-xl border border-amber/40 bg-amber/10 px-3.5 py-2.5 text-xs leading-relaxed text-amber"
           >
             {demoNotice}
           </div>
@@ -111,7 +111,7 @@ export function LoginPage() {
         <div>
           <label
             htmlFor="login-email"
-            className="block text-sm font-medium text-[#0f172a] dark:text-slate-200"
+            className="block text-sm font-medium text-body"
           >
             Email address
           </label>
@@ -123,7 +123,7 @@ export function LoginPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1.5 block w-full rounded-xl border border-[#e4ddd0] bg-white px-3.5 py-2.5 text-sm text-[#0f172a] placeholder-slate-400 focus:border-[#e0533c] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            className="field mt-1.5"
             placeholder="you@organization.org"
           />
         </div>
@@ -132,13 +132,13 @@ export function LoginPage() {
           <div className="flex items-center justify-between">
             <label
               htmlFor="login-password"
-              className="block text-sm font-medium text-[#0f172a] dark:text-slate-200"
+              className="block text-sm font-medium text-body"
             >
               Password
             </label>
             <Link
               to="/forgot-password"
-              className="text-xs font-semibold text-[#e0533c] underline-offset-2 hover:underline"
+              className="text-xs font-semibold text-mint underline-offset-2 hover:text-mint-strong"
             >
               Forgot password?
             </Link>
@@ -151,7 +151,7 @@ export function LoginPage() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1.5 block w-full rounded-xl border border-[#e4ddd0] bg-white px-3.5 py-2.5 text-sm text-[#0f172a] placeholder-slate-400 focus:border-[#e0533c] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            className="field mt-1.5"
             placeholder="Enter your password"
           />
         </div>
@@ -159,7 +159,7 @@ export function LoginPage() {
         <button
           type="submit"
           disabled={submitting || demoLoading}
-          className="w-full rounded-xl bg-[#0f172a] px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#e0533c] dark:hover:bg-[#c6412b]"
+          className="btn btn-primary w-full"
         >
           {submitting ? 'Signing in…' : 'Sign in'}
         </button>
@@ -168,18 +168,18 @@ export function LoginPage() {
           type="button"
           onClick={handleTryDemo}
           disabled={submitting || demoLoading}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#e0533c]/40 bg-[#e0533c]/10 px-4 py-2.5 text-sm font-semibold text-[#b83723] transition-colors hover:bg-[#e0533c]/15 disabled:cursor-not-allowed disabled:opacity-60 dark:text-[#ff8a75]"
+          className="btn btn-secondary w-full"
         >
           <Sparkles className="h-4 w-4" />
           {demoLoading ? 'Loading sample story…' : 'Try the demo'}
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+      <p className="mt-6 text-center text-sm text-muted">
         New to ImpactMap?{' '}
         <Link
           to="/signup"
-          className="font-semibold text-[#e0533c] underline-offset-2 hover:underline"
+          className="font-semibold text-mint underline-offset-2 hover:text-mint-strong"
         >
           Create an organization account
         </Link>

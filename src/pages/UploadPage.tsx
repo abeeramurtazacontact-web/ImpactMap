@@ -405,11 +405,11 @@ export function UploadPage() {
         <div>
           <h1
             id="upload-heading"
-            className="font-display text-2xl font-bold tracking-tight text-[#0f172a] dark:text-white"
+            className="font-display text-2xl font-bold tracking-tight text-heading"
           >
             Upload CSV Data
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-body">
             Check your rows before importing. Bad rows are set aside with clear
             reasons and one-click fixes.
           </p>
@@ -417,7 +417,7 @@ export function UploadPage() {
 
         <Link
           to="/uploads"
-          className="rounded-xl border border-[#e4ddd0] bg-white px-4 py-2 text-xs font-semibold text-[#0f172a] shadow-xs hover:bg-[#f1ebe1] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          className="btn btn-secondary btn-sm"
         >
           View upload history
         </Link>
@@ -427,7 +427,7 @@ export function UploadPage() {
       <div
         role="tablist"
         aria-label="Upload type"
-        className="inline-flex rounded-xl border border-[#e4ddd0] bg-white p-1 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+        className="inline-flex rounded-xl border border-line bg-card p-1 shadow-xs"
       >
         <button
           type="button"
@@ -436,8 +436,8 @@ export function UploadPage() {
           onClick={() => handleTabChange('records')}
           className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
             kind === 'records'
-              ? 'bg-[#0f172a] text-white dark:bg-[#e0533c]'
-              : 'text-slate-600 hover:text-[#0f172a] dark:text-slate-400 dark:hover:text-white'
+              ? 'border border-mint/40 bg-accent-soft text-accent'
+              : 'border border-transparent text-body hover:bg-elevated hover:text-heading'
           }`}
         >
           Program records
@@ -449,8 +449,8 @@ export function UploadPage() {
           onClick={() => handleTabChange('regions')}
           className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
             kind === 'regions'
-              ? 'bg-[#0f172a] text-white dark:bg-[#e0533c]'
-              : 'text-slate-600 hover:text-[#0f172a] dark:text-slate-400 dark:hover:text-white'
+              ? 'border border-mint/40 bg-accent-soft text-accent'
+              : 'border border-transparent text-body hover:bg-elevated hover:text-heading'
           }`}
         >
           Regions
@@ -458,7 +458,7 @@ export function UploadPage() {
       </div>
 
       {/* Dropzone */}
-      <div className="rounded-2xl border border-[#e4ddd0] bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="card p-6">
         <div
           onDragOver={(e) => {
             e.preventDefault()
@@ -468,22 +468,22 @@ export function UploadPage() {
           onDrop={handleDrop}
           className={`flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
             dragActive
-              ? 'border-[#e0533c] bg-[#e0533c]/10'
-              : 'border-[#e4ddd0] bg-[#faf7f2]/70 dark:border-slate-700 dark:bg-slate-800/40'
+              ? 'border-mint bg-accent-soft'
+              : 'border-line bg-subtle'
           }`}
         >
-          <FileSpreadsheet className="h-9 w-9 text-[#e0533c]" />
-          <p className="mt-3 text-sm font-semibold text-[#0f172a] dark:text-white">
+          <FileSpreadsheet className="h-9 w-9 text-mint" />
+          <p className="mt-3 text-sm font-semibold text-heading">
             Drag and drop a .csv file here (max 5 MB)
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-muted">
             {kind === 'records'
               ? 'Required: region, service_date, beneficiaries. Optional: service_type, cost.'
               : 'Required: name. Optional: lat, lng, population, population_source, population_date.'}
           </p>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#0f172a] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-[#e0533c] dark:hover:bg-[#c6412b]">
+            <label className="btn btn-primary">
               <Upload className="h-3.5 w-3.5" />
               Choose CSV file
               <input
@@ -498,7 +498,7 @@ export function UploadPage() {
             <button
               type="button"
               onClick={handleLoadSample}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#e0533c]/40 bg-[#e0533c]/10 px-4 py-2.5 text-xs font-semibold text-[#b83723] transition-colors hover:bg-[#e0533c]/15 dark:text-[#ff8a75]"
+              className="btn btn-secondary"
             >
               <Sparkles className="h-3.5 w-3.5" />
               Load sample messy data
@@ -509,7 +509,7 @@ export function UploadPage() {
         {parseError && (
           <div
             role="alert"
-            className="mt-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200"
+            className="mt-4 rounded-xl border border-coral/50 bg-coral/10 px-4 py-3 text-sm text-coral"
           >
             {parseError}
           </div>
@@ -519,13 +519,13 @@ export function UploadPage() {
       {/* Column Mapping + Preview */}
       {parsed && (
         <div className="space-y-6">
-          <div className="rounded-2xl border border-[#e4ddd0] bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div className="card p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h2 className="font-display text-base font-bold text-[#0f172a] dark:text-white">
+                <h2 className="font-display text-base font-bold text-heading">
                   Column mapping &amp; date format ({parsed.filename})
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 text-xs text-muted">
                   Previewing first {Math.min(5, parsed.rows.length)} of{' '}
                   {parsed.rows.length} rows.
                 </p>
@@ -534,7 +534,7 @@ export function UploadPage() {
               <div className="flex items-center gap-2">
                 <label
                   htmlFor="date-format-select"
-                  className="text-xs font-medium text-slate-600 dark:text-slate-400"
+                  className="text-xs font-medium text-body"
                 >
                   Date format
                 </label>
@@ -542,7 +542,7 @@ export function UploadPage() {
                   id="date-format-select"
                   value={dateFormat}
                   onChange={(e) => setDateFormat(e.target.value as DateFormat)}
-                  className="rounded-xl border border-[#e4ddd0] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="field w-auto text-xs"
                 >
                   {DATE_FORMATS.map((fmt) => (
                     <option key={fmt} value={fmt}>
@@ -560,11 +560,11 @@ export function UploadPage() {
                     <div key={field.key}>
                       <label
                         htmlFor={`map-${field.key}`}
-                        className="block text-xs font-medium text-[#0f172a] dark:text-slate-200"
+                        className="block text-xs font-medium text-body"
                       >
                         {field.label}
                         {field.required && (
-                          <span className="ml-1 text-[#e0533c]">*</span>
+                          <span className="ml-1 text-coral">*</span>
                         )}
                       </label>
                       <select
@@ -576,7 +576,7 @@ export function UploadPage() {
                             [field.key]: e.target.value,
                           }))
                         }
-                        className="mt-1 block w-full rounded-xl border border-[#e4ddd0] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                        className="mt-1 field text-xs"
                       >
                         <option value="">— Not mapped —</option>
                         {parsed.headers.map((h) => (
@@ -591,11 +591,11 @@ export function UploadPage() {
                     <div key={field.key}>
                       <label
                         htmlFor={`map-${field.key}`}
-                        className="block text-xs font-medium text-[#0f172a] dark:text-slate-200"
+                        className="block text-xs font-medium text-body"
                       >
                         {field.label}
                         {field.required && (
-                          <span className="ml-1 text-[#e0533c]">*</span>
+                          <span className="ml-1 text-coral">*</span>
                         )}
                       </label>
                       <select
@@ -607,7 +607,7 @@ export function UploadPage() {
                             [field.key]: e.target.value,
                           }))
                         }
-                        className="mt-1 block w-full rounded-xl border border-[#e4ddd0] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                        className="mt-1 field text-xs"
                       >
                         <option value="">— Not mapped —</option>
                         {parsed.headers.map((h) => (
@@ -621,9 +621,9 @@ export function UploadPage() {
             </div>
 
             {/* First 5 Rows Preview */}
-            <div className="mt-5 overflow-x-auto rounded-xl border border-[#e4ddd0] dark:border-slate-800">
-              <table className="min-w-full divide-y divide-[#e4ddd0] text-left text-xs dark:divide-slate-800">
-                <thead className="bg-[#faf7f2] text-slate-600 dark:bg-slate-800/70 dark:text-slate-300">
+            <div className="mt-5 overflow-x-auto rounded-xl border border-line">
+              <table className="min-w-full divide-y divide-line text-left text-xs">
+                <thead className="bg-subtle text-muted">
                   <tr>
                     <th className="px-3 py-2 font-semibold">Row</th>
                     {parsed.headers.map((h) => (
@@ -633,16 +633,16 @@ export function UploadPage() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#e4ddd0] dark:divide-slate-800">
+                <tbody className="divide-y divide-line">
                   {parsed.rows.slice(0, 5).map((row) => (
                     <tr key={row.rowNumber}>
-                      <td className="font-mono-num px-3 py-2 font-medium text-slate-500">
+                      <td className="font-mono-num px-3 py-2 font-medium text-muted">
                         {row.rowNumber}
                       </td>
                       {parsed.headers.map((h) => (
                         <td
                           key={h}
-                          className="px-3 py-2 text-[#0f172a] dark:text-slate-200"
+                          className="px-3 py-2 text-body"
                         >
                           {row.raw[h] || '—'}
                         </td>
@@ -656,15 +656,15 @@ export function UploadPage() {
 
           {/* Data Health Bar + Import Action */}
           {validation && (
-            <div className="rounded-2xl border border-[#e4ddd0] bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="card p-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <p className="font-display text-lg font-bold text-[#0f172a] dark:text-white">
+                  <p className="font-display text-lg font-bold text-heading">
                     {validation.valid.length} valid, {validation.rejected.length}{' '}
                     rejected of {validation.totalRows}
                   </p>
                   {validation.duplicateRowNumbers.length > 0 && (
-                    <p className="mt-1.5 inline-flex items-center rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-950 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
+                    <p className="chip chip-amber mt-1.5">
                       Likely duplicate rows flagged:{' '}
                       {validation.duplicateRowNumbers.slice(0, 10).join(', ')}
                       {validation.duplicateRowNumbers.length > 10
@@ -683,7 +683,7 @@ export function UploadPage() {
                       validation.rejected.length === 0)
                   }
                   onClick={handleImport}
-                  className="rounded-xl bg-[#0f172a] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#e0533c] dark:hover:bg-[#c6412b]"
+                  className="btn btn-primary"
                 >
                   {importing
                     ? `Importing… ${progressPct}%`
@@ -694,32 +694,32 @@ export function UploadPage() {
               {/* Animated Data Health Bar */}
               <div className="mt-4">
                 <div className="mb-1.5 flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-600 dark:text-slate-400">
+                  <span className="font-semibold text-body">
                     Data health
                   </span>
-                  <span className="font-mono-num font-bold text-[#0f172a] dark:text-white">
+                  <span className="font-mono-num font-bold text-heading">
                     {healthPct}% ready
                   </span>
                 </div>
-                <div className="flex h-3 w-full overflow-hidden rounded-full bg-red-200 dark:bg-red-950/70">
+                <div className="flex h-3 w-full overflow-hidden rounded-full bg-elevated">
                   <div
-                    className="h-full bg-emerald-600 transition-all duration-500"
+                    className="h-full bg-mint transition-all duration-500"
                     style={{ width: `${healthPct}%` }}
                   />
                 </div>
               </div>
 
               {missingRequiredMapping && (
-                <p role="alert" className="mt-3 text-xs font-medium text-red-700 dark:text-red-300">
+                <p role="alert" className="mt-3 text-xs font-medium text-coral">
                   Please map all required fields (*) before importing.
                 </p>
               )}
 
               {importing && (
                 <div className="mt-4">
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#f1ebe1] dark:bg-slate-800">
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-elevated">
                     <div
-                      className="h-full bg-[#e0533c] transition-all duration-200"
+                      className="h-full bg-mint transition-all duration-200"
                       style={{ width: `${progressPct}%` }}
                     />
                   </div>
@@ -729,7 +729,7 @@ export function UploadPage() {
               {importError && (
                 <div
                   role="alert"
-                  className="mt-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200"
+                  className="mt-4 rounded-xl border border-coral/50 bg-coral/10 px-4 py-3 text-sm text-coral"
                 >
                   {importError}
                 </div>
@@ -738,10 +738,10 @@ export function UploadPage() {
               {importSuccess && (
                 <div
                   role="status"
-                  className="animate-enter mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200"
+                  className="animate-enter mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-mint/40 bg-accent-soft px-4 py-3.5 text-sm text-heading"
                 >
                   <div className="flex items-center gap-2.5">
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    <CheckCircle2 className="h-5 w-5 shrink-0 text-mint" />
                     <span className="font-medium">{importSuccess}</span>
                   </div>
                   <div className="flex gap-3 text-xs font-semibold">
@@ -759,13 +759,13 @@ export function UploadPage() {
 
           {/* Friendly Rejected Rows Cards */}
           {validation && validation.rejected.length > 0 && (
-            <div className="rounded-2xl border border-[#e4ddd0] bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="card p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="font-display text-base font-bold text-[#0f172a] dark:text-white">
+                  <h2 className="font-display text-base font-bold text-heading">
                     Rows needing attention ({validation.rejected.length})
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs text-muted">
                     Fix values directly or use a one-click suggested fix, then
                     click Revalidate.
                   </p>
@@ -773,7 +773,7 @@ export function UploadPage() {
 
                 <div className="flex flex-wrap items-center gap-2">
                   {Object.keys(editedRows).length > 0 && (
-                    <span className="text-xs font-semibold text-[#d97706]">
+                    <span className="text-xs font-semibold text-amber">
                       Unsaved edits — click Revalidate
                     </span>
                   )}
@@ -781,7 +781,7 @@ export function UploadPage() {
                     type="button"
                     onClick={handleRevalidate}
                     disabled={Object.keys(editedRows).length === 0}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#0f172a] px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#e0533c]"
+                    className="btn btn-secondary btn-sm"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
                     Revalidate
@@ -789,7 +789,7 @@ export function UploadPage() {
                   <button
                     type="button"
                     onClick={handleDownloadRejected}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#e4ddd0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0f172a] hover:bg-[#faf7f2] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                    className="btn btn-ghost btn-sm"
                   >
                     <Download className="h-3.5 w-3.5" />
                     Download rejected rows as CSV
@@ -812,10 +812,10 @@ export function UploadPage() {
                   return (
                     <div
                       key={item.rowNumber}
-                      className="rounded-xl border border-red-200 bg-red-50/40 p-4 dark:border-red-900/60 dark:bg-red-950/20"
+                      className="rounded-xl border border-coral/40 bg-coral/5 p-4"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-xs font-bold text-red-900 dark:text-red-300">
+                        <p className="text-xs font-bold text-coral">
                           {item.reason}
                         </p>
                         {suggestion && (
@@ -828,7 +828,7 @@ export function UploadPage() {
                                 suggestion.suggestedValue
                               )
                             }
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#e0533c]/40 bg-white px-2.5 py-1 text-xs font-semibold text-[#b83723] shadow-xs transition-colors hover:bg-[#e0533c]/10 dark:bg-slate-900 dark:text-[#ff8a75]"
+                            className="btn btn-mint-ghost btn-sm"
                           >
                             <Wand2 className="h-3 w-3" />
                             Suggested fix: {suggestion.label}
@@ -841,7 +841,7 @@ export function UploadPage() {
                           <div key={h}>
                             <label
                               htmlFor={`rej-${item.rowNumber}-${h}`}
-                              className="block text-[11px] font-medium text-slate-600 dark:text-slate-400"
+                              className="block text-[11px] font-medium text-muted"
                             >
                               {h}
                             </label>
@@ -857,7 +857,7 @@ export function UploadPage() {
                                   item.raw
                                 )
                               }
-                              className="mt-1 block w-full rounded-lg border border-[#e4ddd0] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                              className="mt-1 field text-xs"
                             />
                           </div>
                         ))}

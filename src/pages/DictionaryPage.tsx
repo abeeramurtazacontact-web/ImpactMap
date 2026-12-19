@@ -93,34 +93,34 @@ export function DictionaryPage() {
       <header>
         <h1
           id="dictionary-heading"
-          className="font-display text-2xl font-bold tracking-tight text-[#0f172a] dark:text-white"
+          className="font-display text-2xl font-bold tracking-tight text-heading"
         >
           Data Dictionary
         </h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+        <p className="mt-1 text-sm text-body">
           Every CSV column, validation rule, and metric calculation used across
           ImpactMap.
         </p>
       </header>
 
-      <div className="rounded-2xl border border-[#e4ddd0] bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="border-b border-[#e4ddd0] px-5 py-4 dark:border-slate-800">
-          <h2 className="font-display text-base font-bold text-[#0f172a] dark:text-white">
+      <div className="card">
+        <div className="border-b border-line px-5 py-4">
+          <h2 className="font-display text-base font-bold text-heading">
             Program records CSV columns
           </h2>
         </div>
-        <div className="divide-y divide-[#e4ddd0] dark:divide-slate-800">
+        <div className="divide-y divide-line">
           {RECORD_COLUMNS.map((col) => (
             <div key={col.name} className="px-5 py-3.5 text-sm">
               <div className="flex items-center gap-2">
-                <code className="font-mono-num rounded-lg bg-[#faf7f2] px-2 py-0.5 text-xs font-semibold text-[#e0533c] dark:bg-slate-800">
+                <code className="font-mono-num rounded-lg bg-instrument px-2 py-0.5 text-xs font-semibold text-mint">
                   {col.name}
                 </code>
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                <span className="chip chip-neutral">
                   {col.required}
                 </span>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-xs leading-relaxed text-body">
                 {col.rule}
               </p>
             </div>
@@ -128,24 +128,24 @@ export function DictionaryPage() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#e4ddd0] bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="border-b border-[#e4ddd0] px-5 py-4 dark:border-slate-800">
-          <h2 className="font-display text-base font-bold text-[#0f172a] dark:text-white">
+      <div className="card">
+        <div className="border-b border-line px-5 py-4">
+          <h2 className="font-display text-base font-bold text-heading">
             Regions CSV columns
           </h2>
         </div>
-        <div className="divide-y divide-[#e4ddd0] dark:divide-slate-800">
+        <div className="divide-y divide-line">
           {REGION_COLUMNS.map((col) => (
             <div key={col.name} className="px-5 py-3.5 text-sm">
               <div className="flex items-center gap-2">
-                <code className="font-mono-num rounded-lg bg-[#faf7f2] px-2 py-0.5 text-xs font-semibold text-[#e0533c] dark:bg-slate-800">
+                <code className="font-mono-num rounded-lg bg-instrument px-2 py-0.5 text-xs font-semibold text-mint">
                   {col.name}
                 </code>
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                <span className="chip chip-neutral">
                   {col.required}
                 </span>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-xs leading-relaxed text-body">
                 {col.rule}
               </p>
             </div>
@@ -153,22 +153,22 @@ export function DictionaryPage() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#e4ddd0] bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="border-b border-[#e4ddd0] px-5 py-4 dark:border-slate-800">
-          <h2 className="font-display text-base font-bold text-[#0f172a] dark:text-white">
+      <div className="card">
+        <div className="border-b border-line px-5 py-4">
+          <h2 className="font-display text-base font-bold text-heading">
             Metrics &amp; calculation rules
           </h2>
         </div>
-        <div className="divide-y divide-[#e4ddd0] dark:divide-slate-800">
+        <div className="divide-y divide-line">
           {METRICS.map((metric) => (
             <div key={metric.name} className="px-5 py-4 text-sm">
-              <h3 className="font-semibold text-[#0f172a] dark:text-white">
+              <h3 className="font-semibold text-heading">
                 {metric.name}
               </h3>
-              <p className="font-mono-num mt-1 text-xs text-[#e0533c]">
+              <p className="font-mono-num mt-1 text-xs text-mint">
                 {metric.formula}
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-1.5 text-xs leading-relaxed text-body">
                 {metric.notes}
               </p>
             </div>

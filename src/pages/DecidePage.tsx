@@ -199,7 +199,7 @@ export function DecidePage() {
   if (loading) {
     return (
       <section aria-labelledby="decide-heading" className="space-y-6">
-        <h1 id="decide-heading" className="hero-display text-4xl text-[#163300] dark:text-[#f2f7ec]">
+        <h1 id="decide-heading" className="hero-display text-4xl text-heading">
           Decide
         </h1>
         <LoadingSkeleton cards={3} />
@@ -210,7 +210,7 @@ export function DecidePage() {
   if (error) {
     return (
       <section aria-labelledby="decide-heading" className="space-y-6">
-        <h1 id="decide-heading" className="hero-display text-4xl text-[#163300] dark:text-[#f2f7ec]">
+        <h1 id="decide-heading" className="hero-display text-4xl text-heading">
           Decide
         </h1>
         <ErrorState message={error} onRetry={() => window.location.reload()} />
@@ -228,10 +228,10 @@ export function DecidePage() {
     <section aria-labelledby="decide-heading" className="space-y-8">
       <div>
         <p className="label-sm uppercase tracking-widest">Illustrative data</p>
-        <h1 id="decide-heading" className="hero-display mt-2 text-4xl text-[#163300] sm:text-5xl dark:text-[#f2f7ec]">
-          Where should our next <span className="hl-lime">resources</span> go?
+        <h1 id="decide-heading" className="hero-display mt-2 text-4xl text-heading sm:text-5xl">
+          Where should our next <span className="hl-mint">resources</span> go?
         </h1>
-        <p className="mt-3 max-w-2xl text-[#454745] dark:text-[#b8c9ae]">
+        <p className="mt-3 max-w-2xl text-body">
           Enter how many units (visits, kits, teams) you can deploy. Regions are
           ranked by how far below average they are — weighted by how many people
           live there.
@@ -254,43 +254,43 @@ export function DecidePage() {
                 min={0}
                 value={units}
                 onChange={(e) => setUnits(e.target.value)}
-                className="mt-2 w-full rounded-2xl border-2 border-[#e5e9e0] bg-[#f7f9f4] px-5 py-4 font-mono-num text-3xl font-bold text-[#163300] outline-none transition-colors focus:border-[#163300] dark:border-[#29431c] dark:bg-[#10230a] dark:text-[#f2f7ec] dark:focus:border-[#9fe870]"
+                className="mt-2 w-full rounded-2xl border-2 border-line bg-subtle px-5 py-4 font-mono-num text-3xl font-bold text-heading outline-none transition-colors focus:border-accent"
               />
-              <p className="mt-3 text-sm text-[#868685]">
+              <p className="mt-3 text-sm text-muted">
                 {canAllocate
                   ? `Allocating ${unitsNum.toLocaleString()} ${unitsNum === 1 ? 'unit' : 'units'} across ${allocatable.length} ${allocatable.length === 1 ? 'region' : 'regions'} below average.`
                   : 'Enter a number above 0 to see a recommendation.'}
               </p>
               {unitsNum > allocatable.length && allocatable.length > 0 && (
-                <p className="mt-2 flex items-start gap-2 rounded-xl bg-[#e2f6d5] p-3 text-xs text-[#454745]">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#5bb832]" strokeWidth={1.75} />
+                <p className="mt-2 flex items-start gap-2 rounded-xl bg-accent-soft p-3 text-xs text-body">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-mint" strokeWidth={1.75} />
                   Fewer regions need help than you have units — the rest go unranked.
                 </p>
               )}
             </div>
 
-            <div className="rounded-2xl bg-[#e2f6d5] p-6 dark:bg-[#1d3a13]">
+            <div className="rounded-2xl bg-accent-soft p-6">
               <p className="label-sm uppercase tracking-widest">Recommendation</p>
               {!canAllocate || !top ? (
-                <p className="mt-3 text-lg font-semibold text-[#163300] dark:text-[#9fe870]">
+                <p className="mt-3 text-lg font-semibold text-heading">
                   Enter units to see a recommendation.
                 </p>
               ) : allocatable.length === 0 ? (
-                <p className="mt-3 text-lg font-semibold text-[#163300] dark:text-[#9fe870]">
+                <p className="mt-3 text-lg font-semibold text-heading">
                   No region is measurably below average. Data alone can't decide this one.
                 </p>
               ) : (
                 <>
-                  <p className="hero-display mt-2 text-3xl text-[#163300] dark:text-[#9fe870]">
+                  <p className="hero-display mt-2 text-3xl text-mint">
                     {top.region}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#454745] dark:text-[#b8c9ae]">
+                  <p className="mt-2 text-sm leading-relaxed text-body">
                     Need gap {top.needGap.toFixed(0)} — {top.servedPer1000.toFixed(2)} per 1,000
                     vs the average of {top.avgPer1000.toFixed(2)}, across{' '}
                     {top.population.toLocaleString()} people.
                   </p>
                   {unitsNum > 1 && ranked.length > 1 && (
-                    <p className="mt-2 text-sm text-[#454745] dark:text-[#b8c9ae]">
+                    <p className="mt-2 text-sm text-body">
                       Then: {ranked.slice(1, Math.min(unitsNum, ranked.length)).map((r) => r.region).join(', ')}
                     </p>
                   )}
@@ -301,16 +301,16 @@ export function DecidePage() {
 
           {/* Formula in plain words */}
           <div className="card p-6">
-            <h2 className="text-lg font-bold text-[#163300] dark:text-[#f2f7ec]">
+            <h2 className="text-lg font-bold text-heading">
               The formula, in plain words
             </h2>
-            <p className="mt-3 leading-relaxed text-[#454745] dark:text-[#b8c9ae]">
+            <p className="mt-3 leading-relaxed text-body">
               For each region we take the average people served per 1,000 across
               all your regions, subtract that region's own per-1,000 figure, and
               weight the result by its population. A region serving far fewer
               people than average — with many people to serve — rises to the top.
             </p>
-            <p className="font-mono-num mt-3 rounded-xl bg-[#f7f9f4] p-4 text-sm text-[#163300] dark:bg-[#10230a] dark:text-[#9fe870]">
+            <p className="font-mono-num mt-3 rounded-xl bg-instrument p-4 text-sm text-mint">
               need gap = (average served per 1,000 − region's served per 1,000) × population
             </p>
           </div>
@@ -318,16 +318,16 @@ export function DecidePage() {
           {/* Ranking table */}
           {canAllocate && (
             <div className="card overflow-hidden">
-              <div className="flex items-center gap-2 border-b border-[#e5e9e0] p-5 dark:border-[#29431c]">
-                <ListOrdered className="h-5 w-5 text-[#163300] dark:text-[#9fe870]" strokeWidth={1.75} />
-                <h2 className="text-lg font-bold text-[#163300] dark:text-[#f2f7ec]">
+              <div className="flex items-center gap-2 border-b border-line p-5">
+                <ListOrdered className="h-5 w-5 text-mint" strokeWidth={1.75} />
+                <h2 className="text-lg font-bold text-heading">
                   Full ranking
                 </h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="border-b border-[#e5e9e0] text-xs text-[#868685] dark:border-[#29431c]">
+                    <tr className="border-b border-line text-xs text-muted">
                       <th className="px-5 py-3 font-medium">Rank</th>
                       <th className="px-5 py-3 font-medium">Region</th>
                       <th className="px-5 py-3 font-medium">Population</th>
@@ -339,15 +339,15 @@ export function DecidePage() {
                     {ranked.map((r) => (
                       <tr
                         key={r.region}
-                        className={`border-b border-[#e5e9e0] last:border-0 dark:border-[#29431c] ${
-                          r.rank === 1 ? 'bg-[#e2f6d5] dark:bg-[#1d3a13]' : ''
+                        className={`border-b border-line last:border-0 ${
+                          r.rank === 1 ? 'bg-accent-soft' : ''
                         }`}
                       >
                         <td className="px-5 py-3 font-bold">{r.rank}</td>
-                        <td className="px-5 py-3 font-sans font-semibold text-[#163300] dark:text-[#f2f7ec]">
+                        <td className="px-5 py-3 font-sans font-semibold text-heading">
                           {r.region}
                           {r.isLowConfidence && (
-                            <span className="ml-2 rounded-full bg-[#f5b83d]/20 px-2 py-0.5 text-[10px] font-semibold text-[#8a6410]">
+                            <span className="chip chip-amber ml-2">
                               Low confidence
                             </span>
                           )}
@@ -367,29 +367,29 @@ export function DecidePage() {
           {analysis.verdict && (
             <div
               className={`card p-6 ${
-                analysis.verdict.holds ? 'border-[#9fe870]' : 'border-[#f5b83d]'
+                analysis.verdict.holds ? 'border-mint' : 'border-amber'
               }`}
             >
               <div className="flex items-center gap-2">
-                <FlaskConical className="h-5 w-5 text-[#163300] dark:text-[#9fe870]" strokeWidth={1.75} />
-                <h2 className="text-lg font-bold text-[#163300] dark:text-[#f2f7ec]">
+                <FlaskConical className="h-5 w-5 text-mint" strokeWidth={1.75} />
+                <h2 className="text-lg font-bold text-heading">
                   Stress test
                 </h2>
               </div>
               <div className="mt-4 flex items-start gap-3">
                 {analysis.verdict.holds ? (
-                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#5bb832]" strokeWidth={1.75} />
+                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-mint" strokeWidth={1.75} />
                 ) : (
-                  <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-[#f5b83d]" strokeWidth={1.75} />
+                  <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-amber" strokeWidth={1.75} />
                 )}
-                <p className="text-lg font-semibold text-[#163300] dark:text-[#f2f7ec]">
+                <p className="text-lg font-semibold text-heading">
                   {analysis.verdict.detail}
                 </p>
               </div>
-              <h3 className="mt-5 text-sm font-bold text-[#163300] dark:text-[#f2f7ec]">
+              <h3 className="mt-5 text-sm font-bold text-heading">
                 What would change this answer
               </h3>
-              <ul className="mt-2 space-y-1.5 text-sm text-[#454745] dark:text-[#b8c9ae]">
+              <ul className="mt-2 space-y-1.5 text-sm text-body">
                 <li>• A region with fewer than {LOW_CONFIDENCE_THRESHOLD} records is excluded from the "low-confidence" scenario — more field data could promote or demote it.</li>
                 <li>• Populations are estimates. If any region's true population is 15% off, the ranking can flip.</li>
                 <li>• The average per-1,000 shifts every time you upload new records, so the ranking moves with it.</li>

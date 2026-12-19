@@ -52,16 +52,16 @@ export function AppShell() {
   )
 
   return (
-    <div className="min-h-screen bg-[#f7f9f4] text-[#163300] md:flex dark:bg-[#10230a] dark:text-[#f2f7ec]">
+    <div className="min-h-screen bg-canvas text-body md:flex">
       {/* Desktop Sidebar */}
       <aside
         aria-label="Primary navigation"
-        className="hidden md:flex md:w-64 md:shrink-0 md:flex-col md:justify-between md:border-r md:border-[#e5e9e0] md:bg-white dark:md:border-[#29431c] dark:md:bg-[#16300d]"
+        className="hidden md:flex md:w-64 md:shrink-0 md:flex-col md:justify-between md:border-r md:border-line md:bg-card"
       >
         <div>
-          <div className="border-b border-[#e5e9e0] px-5 py-5 dark:border-[#29431c]">
+          <div className="border-b border-line px-5 py-5">
             <LogoMark size="sm" />
-            <p className="mt-2 truncate text-xs font-medium text-[#868685] dark:text-[#8fa383]">
+            <p className="mt-2 truncate text-xs font-medium text-muted">
               {orgName}
             </p>
           </div>
@@ -74,26 +74,33 @@ export function AppShell() {
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-semibold transition-all ${
+                    `flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all ${
                       isActive
-                        ? 'bg-[#9fe870] text-[#163300]'
-                        : 'text-[#454745] hover:bg-[#e2f6d5] dark:text-[#b8c9ae] dark:hover:bg-[#1d3a13]'
+                        ? 'bg-accent-soft text-accent ring-1 ring-inset ring-mint/40'
+                        : 'text-body hover:bg-elevated hover:text-heading'
                     }`
                   }
                 >
-                  <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                  <span>{item.label}</span>
+                  {({ isActive }) => (
+                    <>
+                      <Icon
+                        className="h-4 w-4 shrink-0"
+                        strokeWidth={isActive ? 2.25 : 1.75}
+                      />
+                      <span>{item.label}</span>
+                    </>
+                  )}
                 </NavLink>
               )
             })}
           </nav>
         </div>
 
-        <div className="space-y-2 border-t border-[#e5e9e0] p-4 dark:border-[#29431c]">
+        <div className="space-y-2 border-t border-line p-4">
           <button
             type="button"
             onClick={toggleTheme}
-            className="flex w-full items-center justify-between rounded-full border border-[#e5e9e0] bg-[#f7f9f4] px-4 py-2 text-xs font-semibold text-[#454745] transition-colors hover:bg-[#e2f6d5] dark:border-[#29431c] dark:bg-[#16300d] dark:text-[#b8c9ae] dark:hover:bg-[#1d3a13]"
+            className="flex w-full items-center justify-between rounded-xl border border-line bg-subtle px-4 py-2 text-xs font-semibold text-body transition-colors hover:border-line-strong hover:text-heading"
           >
             <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
             {theme === 'dark' ? (
@@ -107,23 +114,26 @@ export function AppShell() {
             type="button"
             onClick={handleLogout}
             disabled={signingOut}
-            className="flex w-full items-center justify-between gap-2 rounded-full border border-[#e5e9e0] bg-white px-4 py-2.5 text-left text-sm transition-colors hover:bg-[#e2f6d5] disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#29431c] dark:bg-[#16300d] dark:hover:bg-[#1d3a13]"
+            className="flex w-full items-center justify-between gap-2 rounded-xl border border-line bg-subtle px-4 py-2.5 text-left text-sm transition-colors hover:border-line-strong hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-60"
           >
             <div className="min-w-0">
-              <span className="block truncate text-[11px] text-[#868685] dark:text-[#8fa383]">
+              <span className="block truncate text-[11px] text-muted">
                 {orgName}
               </span>
-              <span className="block font-semibold text-[#163300] dark:text-[#9fe870]">
+              <span className="block font-semibold text-heading">
                 {signingOut ? 'Signing out…' : 'Log out'}
               </span>
             </div>
-            <LogOut className="h-4 w-4 shrink-0 text-[#868685]" strokeWidth={1.75} />
+            <LogOut
+              className="h-4 w-4 shrink-0 text-muted"
+              strokeWidth={1.75}
+            />
           </button>
         </div>
       </aside>
 
       {/* Mobile Top Bar */}
-      <header className="flex items-center justify-between gap-2 border-b border-[#e5e9e0] bg-white px-4 py-3 md:hidden dark:border-[#29431c] dark:bg-[#16300d]">
+      <header className="flex items-center justify-between gap-2 border-b border-line bg-card px-4 py-3 md:hidden">
         <div className="min-w-0 flex-1">
           <LogoMark size="sm" />
         </div>
@@ -132,7 +142,7 @@ export function AppShell() {
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="rounded-full border border-[#e5e9e0] bg-[#f7f9f4] p-2 text-[#163300] dark:border-[#29431c] dark:bg-[#16300d] dark:text-[#b8c9ae]"
+            className="rounded-xl border border-line bg-subtle p-2 text-body transition-colors hover:text-accent"
           >
             {theme === 'dark' ? (
               <Sun className="h-4 w-4" strokeWidth={1.75} />
@@ -144,9 +154,11 @@ export function AppShell() {
             type="button"
             onClick={handleLogout}
             disabled={signingOut}
-            className="max-w-[140px] truncate rounded-full bg-[#163300] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
+            className="btn btn-primary btn-sm max-w-[150px]"
           >
-            {signingOut ? 'Signing out…' : `Log out · ${orgName}`}
+            <span className="truncate">
+              {signingOut ? 'Signing out…' : `Log out · ${orgName}`}
+            </span>
           </button>
         </div>
       </header>
@@ -161,7 +173,7 @@ export function AppShell() {
       {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-[#e5e9e0] bg-white/95 backdrop-blur-md md:hidden dark:border-[#29431c] dark:bg-[#16300d]/95"
+        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-line bg-card/95 backdrop-blur-md md:hidden"
       >
         {mobileNavItems.slice(0, 5).map((item) => {
           const Icon = item.icon
@@ -171,24 +183,16 @@ export function AppShell() {
               to={item.to}
               className={({ isActive }) =>
                 `flex flex-col items-center justify-center gap-0.5 px-1 py-2.5 text-center text-[10px] leading-tight font-semibold transition-colors ${
-                  isActive
-                    ? 'text-[#163300] dark:text-[#9fe870]'
-                    : 'text-[#868685] dark:text-[#8fa383]'
+                  isActive ? 'text-accent' : 'text-muted'
                 }`
               }
             >
-              {(navArgs) => {
-                const active = typeof navArgs === 'object' && navArgs !== null && 'isActive' in navArgs ? Boolean((navArgs as { isActive: boolean }).isActive) : false
-                return (
-                  <>
-                    <Icon
-                      className="h-5 w-5"
-                      strokeWidth={active ? 2.25 : 1.75}
-                    />
-                    <span className="max-w-full truncate">{item.label}</span>
-                  </>
-                )
-              }}
+              {({ isActive }) => (
+                <>
+                  <Icon className="h-5 w-5" strokeWidth={isActive ? 2.25 : 1.75} />
+                  <span className="max-w-full truncate">{item.label}</span>
+                </>
+              )}
             </NavLink>
           )
         })}
