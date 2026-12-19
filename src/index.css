@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #faf7f2;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f1ebe1;
+    --ink-navy: #0f172a;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-coral: #e0533c;
+    --accent-coral-hover: #c6412b;
+    --border-warm: #e4ddd0;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  .dark {
+    --bg-canvas: #0b1120;
+    --bg-surface: #111827;
+    --bg-subtle: #1e293b;
+    --ink-navy: #f8fafc;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-warm: #273449;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #e0533c;
+    outline-offset: 2px;
+  }
+}
+
+.bg-hatched-gap {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(148, 163, 184, 0.25),
+    rgba(148, 163, 184, 0.25) 6px,
+    rgba(241, 245, 249, 0.4) 6px,
+    rgba(241, 245, 249, 0.4) 12px
+  );
+}
+
+.dark .bg-hatched-gap {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(148, 163, 184, 0.22),
+    rgba(148, 163, 184, 0.22) 6px,
+    rgba(30, 41, 59, 0.5) 6px,
+    rgba(30, 41, 59, 0.5) 12px
+  );
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    stroke-opacity: 0.95;
+    stroke-width: 2.5px;
+  }
+  50% {
+    stroke-opacity: 0.35;
+    stroke-width: 7px;
+  }
+}
+
+.leaflet-underserved-pulse {
+  animation: softPulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter {
+    animation: none !important;
+  }
+  .leaflet-underserved-pulse {
+    animation: none !important;
+  }
+}
