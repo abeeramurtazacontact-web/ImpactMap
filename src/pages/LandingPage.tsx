@@ -1,6 +1,8 @@
 import { ShieldCheck } from 'lucide-react'
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { LogoMark } from '../components/LogoMark'
+import { MarketingFooter, MarketingHeader } from '../components/MarketingChrome'
+import { computeDemoViewModel } from '../lib/demoDataset'
 
 const HOW_IT_WORKS = [
   {
@@ -37,33 +39,32 @@ const PRINCIPLES = [
 ]
 
 export function LandingPage() {
+  const demo = useMemo(() => computeDemoViewModel(), [])
+
+  const ringColor =
+    demo.trustScore.level === 'green'
+      ? '#64F5C2'
+      : demo.trustScore.level === 'amber'
+        ? '#F5B83D'
+        : '#FF7A6B'
+  const scoreLabel =
+    demo.trustScore.level === 'green'
+      ? 'solid confidence'
+      : demo.trustScore.level === 'amber'
+        ? 'use with care'
+        : 'weak evidence'
+  const firstGap = demo.gapMonths[0]?.label ?? null
+
   return (
     <div className="min-h-screen bg-canvas text-body">
-      {/* Top bar */}
-      <header className="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <LogoMark size="sm" />
-          <nav className="hidden items-center gap-7 text-sm font-semibold text-body md:flex">
-            <a href="#how" className="transition-colors hover:text-accent">
-              How it works
-            </a>
-            <a href="#trust" className="transition-colors hover:text-accent">
-              Trust principles
-            </a>
-            <Link to="/about" className="transition-colors hover:text-accent">
-              About
-            </Link>
-          </nav>
-          <div className="flex items-center gap-2">
-            <Link to="/login" className="btn btn-ghost btn-sm">
-              Sign in
-            </Link>
-            <Link to="/signup" className="btn btn-primary btn-sm">
-              Sign up
-            </Link>
-          </div>
-        </div>
-      </header>
+      <MarketingHeader
+        nav={[
+          { label: 'How it works', hash: '#how' },
+          { label: 'Trust principles', hash: '#trust' },
+          { label: 'Live demo', to: '/demo' },
+          { label: 'About', to: '/about' },
+        ]}
+      />
 
       {/* Hero */}
       <section className="relative overflow-hidden">
@@ -94,7 +95,7 @@ export function LandingPage() {
               honestly, and tells you how much to trust every number.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/dashboard" className="btn btn-primary">
+              <Link to="/demo" className="btn btn-primary">
                 Try the demo
               </Link>
               <Link to="/signup" className="btn btn-secondary">
@@ -112,9 +113,11 @@ export function LandingPage() {
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <p className="label-sm">Illustrative data</p>
-                  <p className="hero-display mt-1 text-5xl text-accent">4,318</p>
+                  <p className="hero-display mt-1 text-5xl text-accent">
+                    {demo.totalBeneficiaries.toLocaleString()}
+                  </p>
                   <p className="mt-1 text-sm text-body">
-                    people served this half-year
+                    people served in the demo dataset
                   </p>
                 </div>
                 <svg
@@ -135,20 +138,25 @@ export function LandingPage() {
                     cy="60"
                     r="50"
                     fill="none"
-                    stroke="#F5B83D"
+                    stroke={ringColor}
                     strokeWidth="10"
                     strokeLinecap="round"
                     strokeDasharray={2 * Math.PI * 50}
-                    strokeDashoffset={2 * Math.PI * 50 * (1 - 0.72)}
+                    strokeDashoffset={
+                      2 * Math.PI * 50 * (1 - demo.trustScore.score / 100)
+                    }
                   />
                 </svg>
               </div>
               <div className="card-inset mt-5 p-4">
                 <p className="text-sm font-semibold text-heading">
-                  Trust Score 72 of 100 — use with care
+                  Trust Score {demo.trustScore.score} of 100 — {scoreLabel}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-body">
-                  42 of 57 rows usable. March has no data — we left the gap.
+                  {demo.validRows} of {demo.totalUploadedRows} rows usable.
+                  {firstGap
+                    ? ` ${firstGap} has no data — we left the gap.`
+                    : ' Every month in range has records.'}
                 </p>
               </div>
               <div
@@ -194,7 +202,7 @@ export function LandingPage() {
       </section>
 
       {/* How it works — deeper instrument band */}
-      <section id="how" className="bg-[#0D141B] py-16">
+      <section id="how" className="bg-instrument py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h2 className="hero-display text-4xl text-[#E8F0F2] sm:text-5xl">
             How it works
@@ -206,7 +214,7 @@ export function LandingPage() {
                 className="animate-enter"
                 style={{ animationDelay: `${i * 80}ms` }}
               >
-                <span className="font-mono-num inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#64F5C2] text-lg font-bold text-[#06231A]">
+                <span className="font-mono-num inline-flex h-10 w-10 items-center justify-center rounded-xl bg-mint text-lg font-bold text-mint-ink">
                   {i + 1}
                 </span>
                 <h3 className="mt-4 text-xl font-bold text-[#E8F0F2]">
@@ -246,21 +254,21 @@ export function LandingPage() {
       </section>
 
       {/* CTA band */}
-      <section className="bg-[#64F5C2] py-16">
+      <section className="bg-mint py-16">
         <div className="mx-auto flex max-w-4xl flex-col items-start gap-6 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
-          <h2 className="hero-display text-4xl text-[#06231A] sm:text-5xl">
+          <h2 className="hero-display text-4xl text-mint-ink sm:text-5xl">
             See your own gaps in 3 minutes.
           </h2>
           <div className="flex flex-wrap gap-3">
             <Link
-              to="/dashboard"
-              className="btn bg-[#06231A] text-[#E8F0F2] hover:bg-[#0d2b22]"
+              to="/demo"
+              className="btn bg-mint-ink text-[#E8F0F2] hover:bg-[#0d2b22]"
             >
               Try the demo
             </Link>
             <Link
               to="/signup"
-              className="btn border border-[#06231A]/30 text-[#06231A] hover:bg-[#06231A]/10"
+              className="btn border border-mint-ink/30 text-mint-ink hover:bg-mint-ink/10"
             >
               Sign up
             </Link>
@@ -268,30 +276,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-[#0D141B] py-10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
-          <LogoMark size="sm" inverted />
-          <nav className="flex flex-wrap gap-5 text-sm text-[#9BAEB8]">
-            <Link to="/about" className="transition-colors hover:text-[#64F5C2]">
-              About
-            </Link>
-            <Link
-              to="/dashboard"
-              className="transition-colors hover:text-[#64F5C2]"
-            >
-              Demo
-            </Link>
-            <Link to="/login" className="transition-colors hover:text-[#64F5C2]">
-              Sign in
-            </Link>
-          </nav>
-        </div>
-        <p className="mx-auto mt-6 max-w-6xl px-4 text-xs text-[#6F8794] sm:px-6">
-          All figures on this site are illustrative. ImpactMap shows the data you
-          upload, including the parts you'd rather hide.
-        </p>
-      </footer>
+      <MarketingFooter />
     </div>
   )
 }

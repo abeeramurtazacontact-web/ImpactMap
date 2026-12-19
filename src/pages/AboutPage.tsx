@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { LogoMark } from '../components/LogoMark'
+import { MarketingFooter, MarketingHeader } from '../components/MarketingChrome'
 
 const PRINCIPLES: { icon: ReactNode; title: string; body: string }[] = [
   {
@@ -61,30 +61,13 @@ const STEPS: { icon: ReactNode; title: string; body: string }[] = [
 export function AboutPage() {
   return (
     <div className="min-h-screen bg-canvas text-body">
-      {/* Top bar */}
-      <header className="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link to="/" aria-label="ImpactMap home">
-            <LogoMark size="sm" />
-          </Link>
-          <nav className="hidden items-center gap-7 text-sm font-semibold text-body md:flex">
-            <Link to="/" className="transition-colors hover:text-accent">
-              Home
-            </Link>
-            <a href="#trust" className="transition-colors hover:text-accent">
-              Trust principles
-            </a>
-          </nav>
-          <div className="flex items-center gap-2">
-            <Link to="/login" className="btn btn-ghost btn-sm">
-              Sign in
-            </Link>
-            <Link to="/signup" className="btn btn-primary btn-sm">
-              Sign up
-            </Link>
-          </div>
-        </div>
-      </header>
+      <MarketingHeader
+        nav={[
+          { label: 'Home', to: '/' },
+          { label: 'Trust principles', hash: '#trust' },
+          { label: 'Live demo', to: '/demo' },
+        ]}
+      />
 
       {/* Hero */}
       <section className="relative overflow-hidden">
@@ -241,7 +224,10 @@ export function AboutPage() {
             See your own gaps in 3 minutes.
           </h2>
           <div className="flex flex-wrap gap-3">
-            <Link to="/dashboard" className="btn btn-primary">
+            <Link
+              to="/demo"
+              className="btn bg-mint-ink text-[#E8F0F2] hover:bg-[#0d2b22]"
+            >
               Try the demo
             </Link>
             <Link
@@ -254,30 +240,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-instrument py-10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
-          <LogoMark size="sm" inverted />
-          <nav className="flex flex-wrap gap-5 text-sm text-[#9BAEB8]">
-            <Link to="/" className="transition-colors hover:text-[#64F5C2]">
-              Home
-            </Link>
-            <Link
-              to="/dashboard"
-              className="transition-colors hover:text-[#64F5C2]"
-            >
-              Demo
-            </Link>
-            <Link to="/login" className="transition-colors hover:text-[#64F5C2]">
-              Sign in
-            </Link>
-          </nav>
-        </div>
-        <p className="mx-auto mt-6 max-w-6xl px-4 text-xs text-[#6F8794] sm:px-6">
-          All figures on the marketing site are illustrative. ImpactMap shows the
-          data you upload, including the parts you&rsquo;d rather hide.
-        </p>
-      </footer>
+      <MarketingFooter />
     </div>
   )
 }
