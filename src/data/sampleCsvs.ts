@@ -12,9 +12,15 @@ export const SAMPLE_REGIONS_CSV = [
   'Cedar Plains,-1.3688,36.8219,,,',
 ].join('\n')
 
+// Illustrative demo dataset, built to show the product's honesty rather than a
+// polished result:
+//  - May 2026 has no records at all -> chart shows a real gap, never a zero.
+//  - Kibera Annex (pop 54,000) gets only two tiny visits -> clearly underserved.
+//  - Lakeside and Cedar Plains have no population figures -> grey "No data".
+//  - 15 of 53 rows are rejected with a named reason, so the Trust Score lands
+//    at 72 (amber "use with care"), never a confident all-green picture.
 function buildSampleRecordsCsv(): string {
   const header = 'region,service_date,beneficiaries,service_type,cost'
-  // Kibera Annex is intentionally underserved (only 2 small visits below) so it stands out clearly.
   const regions = [
     'North Valley',
     '  north   valley ',
@@ -40,7 +46,7 @@ function buildSampleRecordsCsv(): string {
   let idx = 0
 
   for (const month of months) {
-    for (let i = 0; i < 19; i++) {
+    for (let i = 0; i < 6 - (month === '2026-01' ? 1 : 0) - (month === '2026-03' ? 1 : 0); i++) {
       idx++
       const day = String(((idx * 3) % 27) + 1).padStart(2, '0')
       const region = regions[idx % regions.length]
@@ -55,13 +61,28 @@ function buildSampleRecordsCsv(): string {
   rows.push('Kibera Annex,2026-02-12,18,Mobile Clinic,240')
   rows.push('Kibera Annex,2026-06-19,14,Clean Water,160')
 
-  // Deliberate messy / invalid rows (total ~122 rows)
+  // Deliberate messy / invalid rows, each with a specific named reason:
   rows.push('North Valley,2026-02-30,24,Mobile Clinic,310') // invalid date
   rows.push('South Ridge,2026-03-14,-5,Nutrition Support,220') // negative beneficiaries
   rows.push(',2026-04-12,18,Clean Water,150') // blank region
   rows.push('Eastward,2026-13-05,30,Maternal Care,400') // invalid month
   rows.push('Riverbend,2026-06-18,22,Vaccination,-95') // negative cost
   rows.push('Kibera Annex,2026-02-12,18,Mobile Clinic,240') // likely duplicate
+  rows.push('Highland,2026-04-08,forty,Clean Water,300') // non-numeric count
+  rows.push('Lakeside,12/03/2026,21,Mobile Clinic,280') // wrong date format
+  rows.push('North Valley,2026-01-15,twelve,Maternal Care,410') // non-numeric count
+  rows.push('South Ridge,2026-06-02,15,Mobile Clinic,n/a') // non-numeric cost
+  rows.push('Highland,2026/07/11,19,Clean Water,180') // slash date
+  rows.push('Mombasa Road,2026-02-31,20,Vaccination,205') // day out of range
+  rows.push('West Ridge,2026-05-19,26,Nutrition Support,240') // gap month, real entry
+  rows.push('Riverbend,-2026-01-09,22,Mobile Clinic,190') // malformed year
+  rows.push(',2026-03-03,44,Vaccination,300') // blank region again
+  rows.push('North Valley,2026-04-22,,Clean Water,175') // empty beneficiaries
+  rows.push('Eastward,2026-06-25,28,Clean Water,not recorded') // non-numeric cost
+  rows.push('Mombasa Road,2026-01-99,17,Maternal Care,260') // impossible day
+  rows.push('Highland,2026-07-04,-3,Vaccination,150') // negative count
+  rows.push('North Valley,2026-03-10,32,Mobile Clinic,twice weekly') // non-numeric cost
+  rows.push('South Ridge,2026-02-18,26,Vaccination,-40') // negative cost
 
   return rows.join('\n')
 }

@@ -1,6 +1,6 @@
 export function Sparkline({
   values,
-  stroke = '#e0533c',
+  stroke = '#163300',
 }: {
   values: Array<number | null>
   stroke?: string
@@ -10,7 +10,7 @@ export function Sparkline({
     return (
       <div
         aria-hidden="true"
-        className="bg-hatched-gap h-8 w-24 rounded-md border border-slate-200 dark:border-slate-700"
+        className="bg-hatched-gap h-8 w-24 rounded-md border border-[#e5e9e0] dark:border-[#29431c]"
       />
     )
   }

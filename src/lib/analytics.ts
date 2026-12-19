@@ -357,14 +357,14 @@ export function computeServiceTypeCosts(
 }
 
 export const COVERAGE_COLORS = [
-  '#b45309', // Lowest coverage (step 1 - amber/rust)
-  '#d97706', // Low-moderate (step 2)
-  '#0d9488', // Moderate (step 3)
-  '#0f766e', // High (step 4)
-  '#0f5257', // Highest coverage (step 5 - deep teal)
+  '#ff6b5b', // Lowest coverage (step 1 - coral)
+  '#f5b83d', // Low-moderate (step 2 - amber)
+  '#c3e883', // Moderate (step 3 - pale lime)
+  '#9fe870', // High (step 4 - lime)
+  '#5bb832', // Highest coverage (step 5 - deep lime)
 ] as const
 
-export const NO_DATA_COLOR = '#6b7280'
+export const NO_DATA_COLOR = '#c9cdc6'
 
 export interface CoverageScale {
   thresholds: number[] // 4 cutoffs separating 5 steps
