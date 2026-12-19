@@ -3,6 +3,7 @@ import { AppShell } from './components/AppShell'
 import { ProtectedRoute, PublicOnlyRoute } from './components/ProtectedRoute'
 import { AuthProvider } from './contexts/AuthContext'
 import { ThemeProvider } from './contexts/ThemeContext'
+import { AboutPage } from './pages/AboutPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { DecidePage } from './pages/DecidePage'
 import { DictionaryPage } from './pages/DictionaryPage'
@@ -23,6 +24,7 @@ export function App() {
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<LandingPage />} />
+            <Route path="/about" element={<AboutPage />} />
 
             <Route element={<PublicOnlyRoute />}>
               <Route path="/login" element={<LoginPage />} />

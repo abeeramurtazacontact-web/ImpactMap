@@ -400,7 +400,13 @@ export function MapPage() {
                     className="cursor-pointer transition-colors hover:bg-elevated"
                   >
                     <td className="px-4 py-3 font-semibold text-heading">
-                      {row.region}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedRegion(row)}
+                        className="text-left font-semibold text-heading underline-offset-2 transition-colors hover:text-accent hover:underline"
+                      >
+                        {row.region}
+                      </button>
                     </td>
                     <td className="font-mono-num px-4 py-3 text-body">
                       {Number(row.beneficiaries_served).toLocaleString()}
