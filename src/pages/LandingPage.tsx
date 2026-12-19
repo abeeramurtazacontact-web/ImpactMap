@@ -1,4 +1,4 @@
-import { ArrowRight, FileText, ListChecks, MapPin, ShieldCheck, Upload } from 'lucide-react'
+import { ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { LogoMark } from '../components/LogoMark'
 

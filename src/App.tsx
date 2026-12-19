@@ -4,11 +4,14 @@ import { ProtectedRoute, PublicOnlyRoute } from './components/ProtectedRoute'
 import { AuthProvider } from './contexts/AuthContext'
 import { ThemeProvider } from './contexts/ThemeContext'
 import { DashboardPage } from './pages/DashboardPage'
+import { DecidePage } from './pages/DecidePage'
 import { DictionaryPage } from './pages/DictionaryPage'
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage'
+import { LandingPage } from './pages/LandingPage'
 import { LoginPage } from './pages/LoginPage'
 import { MapPage } from './pages/MapPage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
+import { ReportPage } from './pages/ReportPage'
 import { SignupPage } from './pages/SignupPage'
 import { UploadPage } from './pages/UploadPage'
 import { UploadsHistoryPage } from './pages/UploadsHistoryPage'
@@ -19,6 +22,8 @@ export function App() {
       <AuthProvider>
         <BrowserRouter>
           <Routes>
+            <Route path="/" element={<LandingPage />} />
+
             <Route element={<PublicOnlyRoute />}>
               <Route path="/login" element={<LoginPage />} />
               <Route path="/signup" element={<SignupPage />} />
@@ -33,12 +38,13 @@ export function App() {
                 <Route path="/upload" element={<UploadPage />} />
                 <Route path="/uploads" element={<UploadsHistoryPage />} />
                 <Route path="/map" element={<MapPage />} />
+                <Route path="/decide" element={<DecidePage />} />
+                <Route path="/report" element={<ReportPage />} />
                 <Route path="/dictionary" element={<DictionaryPage />} />
               </Route>
             </Route>
 
-            <Route path="/" element={<Navigate to="/dashboard" replace />} />
-            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </BrowserRouter>
       </AuthProvider>

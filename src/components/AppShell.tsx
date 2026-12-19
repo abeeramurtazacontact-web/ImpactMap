@@ -177,11 +177,18 @@ export function AppShell() {
                 }`
               }
             >
-              <Icon
-                className="h-5 w-5"
-                strokeWidth={isActive ? 2.25 : 1.75}
-              />
-              <span className="max-w-full truncate">{item.label}</span>
+              {(navArgs) => {
+                const active = typeof navArgs === 'object' && navArgs !== null && 'isActive' in navArgs ? Boolean((navArgs as { isActive: boolean }).isActive) : false
+                return (
+                  <>
+                    <Icon
+                      className="h-5 w-5"
+                      strokeWidth={active ? 2.25 : 1.75}
+                    />
+                    <span className="max-w-full truncate">{item.label}</span>
+                  </>
+                )
+              }}
             </NavLink>
           )
         })}

@@ -52,10 +52,6 @@ function median(values: number[]): number {
     : Math.round(((sorted[mid - 1] + sorted[mid]) / 2) * 100) / 100
 }
 
-function rankKey(r: RankedRegion): number {
-  return -r.needGap * 1_000_000 + r.region.charCodeAt(0)
-}
-
 export function DecidePage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
